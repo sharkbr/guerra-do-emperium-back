@@ -294,12 +294,24 @@ Body:
   # Rate 40 = 0,4% no banco, e a taxa de Etc do servidor e 50x
   # (item_rate_common: 5000) - 20% por Poring Noel morto.
   #
+  # FixedItemDrop E O QUE FAZ OS 20% SEREM 20%. Sem ele saia 10%, e o dono
+  # notou em jogo no dia seguinte ("matei 10 e nada"). E a penalidade de drop
+  # do renewal (RENEWAL_DROP, db/re/level_penalty.yml): ela corta o drop pela
+  # diferenca de nivel entre o monstro e quem mata, e de -16 niveis para baixo
+  # fica em 50%. O Poring Noel e nivel 3, entao para qualquer jogador acima do
+  # 19 ele dropava pela metade. O modo so desliga essa penalidade
+  # (pc_level_penalty_mod, src/map/pc.cpp) - a taxa de 50x do servidor
+  # continua valendo - e o leitor mescla bit a bit, sem tocar nos outros modos
+  # do monstro.
+  #
   # Recarregar: @reloadmobdb (refaz o mob_db E le de novo o mob_item_ratio).
   # ------------------------------------------------------------------
 
   - Id: 1062
     AegisName: PORING_
     JapaneseName: Poring Noel
+    Modes:
+      FixedItemDrop: true
     Drops:
       - Item: Red_Socks_With_Holes
         Rate: 40

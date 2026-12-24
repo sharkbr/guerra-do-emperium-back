@@ -80,6 +80,24 @@ nova se escreve nas duas pontas:** o caso aqui, o gatilho na §5.
   `List` — e item sem `List` vale para o servidor inteiro. Caso vivo: o
   Poring Noel do Evento de Natal, que tinha oito drops e devia ter um.
 
+- **Monstro de nível BAIXO dropa pela METADE para jogador de nível alto, e
+  nada avisa.** Com `RENEWAL_DROP` ligado (`src/config/renewal.hpp:45`) o
+  `mob_dead` multiplica todo drop pelo `pc_level_penalty_mod`
+  (`src/map/pc.cpp:13341`), que lê a tabela `Type: Drop` de
+  `db/re/level_penalty.yml` pela diferença *nível do monstro − nível do
+  jogador*. A tabela para em −16 = **50%**, e o `PenaltyDatabase::loadingFinished`
+  repete o último valor para todo o resto — então um bicho de nível 3 morto
+  por qualquer um acima do 19 dropa a metade do que a conta "taxa × Rate"
+  promete. A conta continua parecendo certa, e o sintoma é indistinguível de
+  azar. Caso vivo: o Poring Noel (2026-12-24) foi desenhado para 20% e dava
+  10%; o dono relatou *"matei 10 e nada"*. A saída é o modo
+  `FixedItemDrop: true` no override do monstro, que é a única coisa que o
+  `pc_level_penalty_mod` olha para pular a tabela — **não** desliga a taxa de
+  50x do servidor. O leitor de `Modes:` mescla bit a bit
+  (`mob.cpp`, `MobDatabase::parseBodyNode`), então acrescentar o modo não
+  apaga os outros. O `@mobinfo` já mostra a taxa com a penalidade de quem
+  pergunta (`atcommand.cpp:8150`) — é a sonda mais barata.
+
 - **Em `TimeLimit` de quest, o `+` é o que decide o significado.** `+3h` é
   intervalo (três horas a partir de agora); `6h`, sem o sinal, é **hora
   exata** — o `quest_time()` (`quest.cpp:554`) devolve o próximo 06:00, hoje

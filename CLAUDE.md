@@ -821,6 +821,7 @@ Bancos em YAML, recarregadores, item_db, guardas do C++, operação dos quatro s
 - Em `conf/groups.yml`, `false` não desliga nada. Herança de grupo é um OU binário aplicado depois do parse (`pc_groups.cpp:275`
 - Equipamento ilusional não está no `Drops:` do monstro: é DROP DE MAPA — e drop de mapa NÃO passa pela taxa do servidor. São dois enganos em fila
 - `Drops:` num override de `mob_db` só ACRESCENTA — os drops do vendor continuam todos, e `Rate: 0` é recusado. Tirar drop é `Ratio: 0` no `db/guerra/mob_item_ratio.yml`
+- Monstro de nível BAIXO dropa pela METADE para jogador de nível alto, sem aviso: a penalidade de drop do renewal (`db/re/level_penalty.yml`) fica em 50% de −16 níveis para baixo. Evento com bicho fraco precisa de `Modes: FixedItemDrop: true`
 - Em `TimeLimit` de quest, o `+` é o que decide o significado. `+3h` é intervalo (três horas a partir de agora); `6h`, sem o sinal, é hora exata
 - `MAX_QUEST_OBJECTIVES` é 3 (`src/common/mmo.hpp:111`). Um quarto alvo numa quest emite *"Targets list exceeds the maximum"* e cai no mesmo `return 0`…
 - A descrição do item na tela discorda do script do servidor — no NÚMERO, não só na presença

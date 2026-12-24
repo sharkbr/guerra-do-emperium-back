@@ -19781,3 +19781,9 @@ foi só ensaiado (seria o 0037). **Não foi visto em jogo** —
 **Mesmo dia:** o dono mandou subir para produção sem o teste em DEV. O
 **patch 0037** ("Evento de Natal", itemInfo.lua + prontera.rsw, 2,5 MB) foi
 montado e publicado do Windows; o deploy do servidor ficou para o Mac.
+
+**2026-12-24 — a Meia caía a 10%, e não a 20%.** O dono matou dez Poring
+Noel sem ver meia nenhuma. Causa: a penalidade de drop do renewal por
+diferença de nível, que fica em 50% de −16 níveis para baixo e o Poring Noel
+é nível 3 (armadilha nova, `ARMADILHAS-RATHENA.md`). Corrigido com
+`Modes: FixedItemDrop: true` no 1062, em `db/guerra/mob_db_guerra.yml`.
