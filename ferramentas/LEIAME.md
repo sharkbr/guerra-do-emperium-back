@@ -1900,17 +1900,72 @@ vencer o GRF. **Apagar reverte.** Não toca luz, água, chão nem `.gat` — e p
 não tocar o `.gat`, **o adereço não bloqueia passagem**: o jogador atravessa a
 tenda.
 
-### A receita de Prontera está vazia — a tenda foi tirada
+### A tenda foi tirada; a árvore de Natal entrou
 
 A tenda foi plantada em 2026-08-04 e **removida no mesmo dia**, por decisão do
 dono do projeto: não ficou boa na praça. Remover foi apagar
 `cliente\data\prontera.rsw` — sem o override, o GRF volta a servir o mapa
-original. Foi a prova prática de que o "apagar reverte" acima é verdade.
+original. Foi a prova prática de que o "apagar reverte" acima é verdade. A
+receita dela continua no arquivo, **comentada**, como registro.
 
-A receita continua no arquivo, **comentada**, com a explicação ao lado.
-Descomentar replanta. Não é um TODO pendente, é registro — e a ferramenta fica
-porque é genérica e porque o que ela ensinou sobre `.rsw` vale para o próximo
-adereço.
+Em 2026-12-23, com o Evento de Natal, a receita de Prontera ganhou a **árvore
+de Natal de Lutie no lugar da fonte**, e a ferramenta ganhou três coisas para
+isso:
+
+- **`origem` aceita uma lista de `.rsm`.** A árvore são quatro peças diferentes
+  na mesma célula de `xmas` (três andares de pinheiro nevado e o fio de luzes),
+  empilhadas na altura; copiar uma só daria um toco.
+- **`efeitos: (id, raio)`** copia os objetos de efeito (tipo 4 do `.rsw`) em
+  volta do grupo, pelo mesmo centro e pela mesma regra de altura das peças. São
+  os 12 brilhos (efeito 165) que piscam na árvore.
+- **`remover: [(rsm ou id de efeito, x, y, raio, quantos)]`** tira peça do mapa
+  de destino **antes** de plantar. O `quantos` é trava: achar outro número
+  aborta, em vez de apagar peça errada. Saíram a fonte (`프론테라\분수대`) e os
+  três jatos d'água dela (efeito 974) — fonte sem jato e jato sem fonte seriam
+  igualmente estranhos.
+
+O destino é **fracionário** (155.5, 203.5): o bloco de colisão da fonte tem
+20×20, vão par, e é a seção "A célula pode ser FRACIONÁRIA" abaixo. O `.gat`
+não muda, então a borda da fonte continua bloqueando — a árvore (11×11 em
+Lutie) cabe dentro.
+
+Rodar com o nosso GRF também como origem (o `xmas.rsw` não tem DES):
+
+```
+python planta_adereco.py C:\GuerraDoEmperium\cliente\data.grf <saida> prontera C:\GuerraDoEmperium\cliente\data.grf
+```
+
+**Tirar a árvore no fim do Natal** é apagar `cliente\data\prontera.rsw` e,
+para os jogadores, um patch com `--apagar data/prontera.rsw`.
+
+## `monta_natal.py` — a neve e os Poring Noel do Evento de Natal
+
+```
+python monta_natal.py             # gera rathena/npc/guerra/natal_mapas.txt
+python monta_natal.py --conferir  # só relata; sai 1 se o arquivo divergir
+```
+
+Gera as duas listas que ninguém deveria manter à mão: `mapflag snow` em
+**todo** mapa que o map-server carrega (1261 em 2026-12-23) e uma linha de
+spawn de 50 Poring Noel (1062) em todo mapa com **pelo menos um spawn de
+monstro carregado** (388 — 19.400 porings, que só nascem quando alguém entra,
+pelo `dynamic_mobs`).
+
+As duas fontes são as que o map-server lê: o `conf/maps_athena.conf` com os
+`import:` (é por ali que entram os andares do Labirinto das Valquírias), e a
+árvore de NPC a partir de `npc/re/scripts_main.conf`, seguindo `import:` e
+`npc:`. **Linha comentada não conta** — por isso os eventos de Natal do vendor
+(`npc/events/christmas_*.txt`, desligados) não põem mapa nenhum. O bloco
+`/* */` só é reconhecido quando abre no começo da linha, porque `/*` dentro de
+string de diálogo engoliria o resto do arquivo.
+
+Ficam de fora os moldes de instância (`1@xxx`): spawn no molde não vai para a
+cópia que o jogador entra. A terceira coluna é `--ja--`, e o nome "Poring Noel"
+mora no `JapaneseName` de `db/guerra/mob_db_guerra.yml` — o drop também mora
+lá e no `db/guerra/mob_item_ratio.yml`, não aqui.
+
+**Rodar de novo ao ligar ou desligar mapa ou spawn**; o `--conferir` diz se o
+arquivo envelheceu.
 
 ## `traduz_reputacao.py` — põe em português o modal Reputation Status
 

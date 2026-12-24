@@ -1,0 +1,117 @@
+//===== Guerra do Emperium ==================================
+//= Evento de Natal - o Papai Noel da praça de Prontera
+//===== Desde =================================================
+//= 2026-12-23
+//============================================================
+//
+// O PEDIDO (dono, 2026-12-23): "o NPC do papai noel no meio de prontera
+// 155 182, que troca um algum item que os poring noel dropam [...] o papai
+// noel troca um item desse por uma moeda nova".
+//
+// O EVENTO SÃO QUATRO PEÇAS, e esta é só a da troca:
+//
+//   - npc/guerra/natal_mapas.txt, GERADO por ferramentas/monta_natal.py:
+//     neve em todo mapa carregado e 50 Poring Noel em todo mapa com monstro;
+//   - db/guerra/mob_db_guerra.yml + db/guerra/mob_item_ratio.yml: o Poring
+//     Noel (1062) deixa cair UMA coisa só, a Meia Furada (7034), a 20%;
+//   - db/guerra/item_db.yml + ferramentas/instala_item.py: a Moeda de Natal
+//     (30991), item nosso, com a entrada do cliente - que é PATCH;
+//   - cliente\data\prontera.rsw: a árvore de Natal de Lutie no lugar da
+//     fonte da praça, por ferramentas/planta_adereco.py - também PATCH.
+//
+// POR QUE A MEIA FURADA: das coisas que os bichos de Natal do vendor deixam
+// cair, é a única que é Etc (não se come nem se usa), que só cai de bicho
+// de Natal (Antonio e o Antonio natalino, nenhum dos dois nasce aqui) e que
+// não é ingrediente de ninguém carregado. E é a meia de Natal: o evento de
+// Natal original do rAthena (npc/events/xmas.txt, desligado) a cobrava do
+// mesmo jeito, no mesmo Papai Noel.
+//
+// POR QUE MOEDA NOVA E NÃO A "MOEDA NOVA" (30998): ver o cabeçalho da 30991
+// em db/guerra/item_db.yml. Em uma linha: a 30998 é a moeda do reino, e o
+// evento põe 19.400 porings no ar.
+//
+// A TROCA É UM POR UM, e o jogador escolhe quantas. Não há checkweight de
+// peso (a moeda pesa 0), mas há de ESPAÇO: quem troca só parte das meias e
+// está com a mochila cheia não libera a casa da meia, e a moeda que não
+// coubesse iria para o chão - e ela é NoDrop, então simplesmente sumiria
+// (CLAUDE.md seção 5, getitem com a mochila cheia).
+//
+// A PRAÇA: 155,182 fica ao sul da fonte/árvore (o bloco 146..165 x 194..213
+// é a colisão da fonte no .gat, e a árvore cabe dentro dele). Os vizinhos
+// mais próximos são o Guia de Prontera (154,187) e a Área de Treinamento
+// (157,187), cinco células ao norte.
+//
+// DESLIGAR: comentar as DUAS linhas do Natal no scripts_guerra.conf. A
+// Moeda de Natal continua existindo e quem tiver fica com ela.
+//============================================================
+
+prontera,155,182,4	script	Papai Noel	4_M_SANTA,{
+	.@n$ = "[Papai Noel]";
+	.@tem = countitem(.meia);
+
+	mes .@n$;
+	mes "Ho, ho, ho! Feliz Natal, " + strcharinfo(0) + "!";
+	mes "Os Poring Noel fugiram da minha oficina e se espalharam por todos os mapas onde há monstros - e levaram as meias que eu ia encher de presentes. Cada ^0000FFMeia Furada^000000 que você me trouxer de volta vale uma ^0000FFMoeda de Natal^000000.";
+	next;
+
+	switch (select(
+		(.@tem ? "Trocar todas as minhas meias (" + .@tem + ")" : ""),
+		(.@tem > 1 ? "Trocar só algumas meias" : ""),
+		"Onde encontro os Poring Noel?",
+		"Até logo, Papai Noel"
+	)) {
+	case 1:
+		.@qtd = .@tem;
+		break;
+
+	case 2:
+		mes .@n$;
+		mes "Quantas meias você quer trocar? Você tem " + .@tem + ".";
+		input .@qtd, 0, .@tem;
+		if (.@qtd < 1) {
+			mes "Tudo bem, guarde-as por enquanto.";
+			close;
+		}
+		break;
+
+	case 3:
+		mes .@n$;
+		mes "Em qualquer lugar onde haja monstros: campos, cavernas, torres, ruínas. São cinquenta em cada mapa, e voltam pouco depois de caírem.";
+		mes "Eles são inofensivos, mas fujões. Mais ou menos um em cada cinco ainda está com uma das minhas meias.";
+		close;
+
+	default:
+		mes .@n$;
+		mes "Ho, ho, ho! Cuide-se no frio!";
+		close;
+	}
+
+	// Espaco, e nao peso: ver o cabecalho. Quem troca TODAS libera a casa
+	// da meia no delitem, entao a moeda sempre cabe.
+	if (.@qtd < .@tem && checkweight(.moeda, .@qtd) == 0) {
+		mes .@n$;
+		mes "Sua mochila está cheia demais para eu colocar as moedas aí dentro. Abra um espaço e volte!";
+		close;
+	}
+
+	// Recontar: entre o primeiro countitem e aqui o jogador pode ter largado
+	// ou vendido meias com a janela aberta.
+	if (countitem(.meia) < .@qtd) {
+		mes .@n$;
+		mes "Hum... não estou vendo tantas meias assim com você.";
+		close;
+	}
+
+	delitem .meia, .@qtd;
+	getitem .moeda, .@qtd;
+	specialeffect2 EF_ANGEL2;
+
+	mes .@n$;
+	mes "Ho, ho, ho! Aqui estão " + .@qtd + " " + (.@qtd == 1 ? "Moeda" : "Moedas") + " de Natal. Obrigado por recuperar as minhas meias!";
+	close;
+
+OnInit:
+	.meia  = 7034;    // Meia Furada (Red_Socks_With_Holes), db/re/item_db_etc.yml
+	.moeda = 30991;   // Moeda de Natal, db/guerra/item_db.yml
+	end;
+}

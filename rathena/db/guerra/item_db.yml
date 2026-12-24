@@ -448,6 +448,48 @@ Body:
       NoAuction: true
       NoCart: true
 
+  # ----- A Moeda de Natal (2026-12-23) -----------------------------------
+  #
+  # A moeda do Evento de Natal. O Papai Noel da praça de Prontera
+  # (npc/guerra/natal.txt, prontera 155,182) a dá em troca da Meia Furada
+  # (7034), que só cai do Poring Noel - um por um.
+  #
+  # É MOEDA NOVA DE PROPÓSITO, e não a Moeda Nova (30998). O pedido foi
+  # "troca um item desse por uma moeda nova", e a 30998 é a moeda do reino:
+  # rende 240 por conta por mês pelo Logue e Ganhe. Com 19.400 Poring Noel no
+  # ar e a Meia a 20%, pagar em 30998 inundaria as Máquinas na primeira noite.
+  #
+  # ID 30991, o próximo livre da nossa faixa. Procurou-se moeda de Natal
+  # pronta antes: o bRO não tem nenhuma, e a do vendor (1001903,
+  # E_Snowflake_Coin) é item de evento com descrição em inglês que manda o
+  # jogador a NPCs de Aldebaran que não existem aqui. Reaproveitá-la seria
+  # traduzir entrada alheia para ainda assim desmentir a descrição.
+  #
+  # ARTE: a do Floco de Neve (7088), copiada pelo `arte_de` do
+  # ferramentas/instala_item.py - "4 de 4 ok" no estado_item.py. É o mesmo
+  # cristal que a 1001903 usa.
+  #
+  # ONDE SE GASTA: ainda em lugar nenhum - ver PENDENCIAS.md. O NPC já a
+  # entrega; o destino é decisão do dono.
+  - Id: 30991
+    AegisName: Moeda_De_Natal
+    Name: Moeda de Natal
+    # Etc, como toda moeda: nao se "usa", se gasta em NPC.
+    Type: Etc
+    Weight: 0
+    # O mesmo perfil da Moeda do Explorador (25737), logo abaixo: sem chao,
+    # sem troca, sem venda, sem carrinho, sem armazem de cla, sem RoDEX e
+    # sem leilao, e COM armazem pessoal. A Meia Furada continua trocavel -
+    # quem quiser comerciar o evento comercia a meia, nao a moeda.
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+      NoCart: true
+
   # ----- A moeda da Ordem dos Exploradores -------------------------------
   #
   # ATENCAO AO ID: 25737 esta FORA da nossa faixa 30000-30999, e nao e

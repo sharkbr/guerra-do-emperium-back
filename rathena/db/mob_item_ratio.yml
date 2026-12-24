@@ -34,4 +34,5 @@ Header:
 
 Footer:
   Imports:
+  - Path: db/guerra/mob_item_ratio.yml
   - Path: db/import/mob_item_ratio.yml

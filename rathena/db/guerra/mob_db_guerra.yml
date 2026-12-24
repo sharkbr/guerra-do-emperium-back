@@ -266,3 +266,40 @@ Body:
   - Id: 2081
     AegisName: E_HYDRA
     JapaneseName: "Carrapato de Tentáculo"
+
+  # ------------------------------------------------------------------
+  # 1062 PORING_ - o Poring Noel do Evento de Natal (2026-12-23)
+  #
+  # Nasce 50 por mapa em todo mapa com monstro, pelas linhas GERADAS em
+  # npc/guerra/natal_mapas.txt (ferramentas/monta_natal.py). Fora disso o
+  # vendor nao o nasce em lugar nenhum carregado - so os eventos de Natal
+  # desligados (npc/events/christmas_*.txt) o citavam -, entao mexer nele
+  # aqui so mexe no evento.
+  #
+  # NOME: "Poring Noel" e o do bRO (o itemInfo.lua chama a carta 4005 de
+  # "Carta Poring Noel"). Mora aqui e as linhas de spawn usam `--ja--`, o
+  # mesmo arranjo do 2081 logo acima: o nome tem um lugar so.
+  #
+  # DROP: o pedido foi "eles dropam so um item", e o item e a Meia Furada
+  # (7034) - a meia de Natal, que no vendor so cai de Antonio e do Antonio
+  # natalino (dois bichos de evento que nao nascem aqui) e que era a moeda
+  # do evento de Natal original do rAthena (npc/events/xmas.txt).
+  #
+  # ESTE BLOCO SO ACRESCENTA. O `parseDropNode` (src/map/mob.cpp) poe a
+  # Meia como nono drop, depois dos oito do vendor - Drops sem `Index` nao
+  # substitui nada, e `Rate: 0` e recusado pelo leitor ("needs to be at
+  # least 1"). Quem TIRA os oito e o db/guerra/mob_item_ratio.yml, com
+  # razao 0 restrita a este monstro. Os dois arquivos sao uma peca so.
+  #
+  # Rate 40 = 0,4% no banco, e a taxa de Etc do servidor e 50x
+  # (item_rate_common: 5000) - 20% por Poring Noel morto.
+  #
+  # Recarregar: @reloadmobdb (refaz o mob_db E le de novo o mob_item_ratio).
+  # ------------------------------------------------------------------
+
+  - Id: 1062
+    AegisName: PORING_
+    JapaneseName: Poring Noel
+    Drops:
+      - Item: Red_Socks_With_Holes
+        Rate: 40

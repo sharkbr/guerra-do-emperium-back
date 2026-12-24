@@ -1,0 +1,1663 @@
+//===== Guerra do Emperium ==================================
+//= Evento de Natal - a neve e os Poring Noel
+//===== GERADO por ferramentas/monta_natal.py ================
+//= NAO EDITAR A MAO: a proxima rodada reescreve o arquivo.
+//= Rodar de novo depois de ligar ou desligar mapa ou spawn.
+//=
+//= 1261 mapas com neve (todo mapa carregado).
+//= 388 mapas com Poring Noel, 50 em cada = 19400 porings.
+//= O porque de cada escolha esta no cabecalho do gerador.
+//============================================================
+
+// --- A neve ------------------------------------------------
+alb_ship	mapflag	snow
+alb2trea	mapflag	snow
+alberta	mapflag	snow
+alberta_in	mapflag	snow
+alde_dun01	mapflag	snow
+alde_dun02	mapflag	snow
+alde_dun03	mapflag	snow
+alde_dun04	mapflag	snow
+aldeba_in	mapflag	snow
+aldebaran	mapflag	snow
+anthell01	mapflag	snow
+anthell02	mapflag	snow
+arena_room	mapflag	snow
+c_tower1	mapflag	snow
+c_tower2	mapflag	snow
+c_tower3	mapflag	snow
+c_tower4	mapflag	snow
+force_1-1	mapflag	snow
+force_2-1	mapflag	snow
+force_3-1	mapflag	snow
+force_4-1	mapflag	snow
+force_5-1	mapflag	snow
+force_1-2	mapflag	snow
+force_2-2	mapflag	snow
+force_3-2	mapflag	snow
+force_1-3	mapflag	snow
+force_2-3	mapflag	snow
+force_3-3	mapflag	snow
+gef_dun00	mapflag	snow
+gef_dun01	mapflag	snow
+gef_dun02	mapflag	snow
+gef_dun03	mapflag	snow
+gef_fild00	mapflag	snow
+gef_fild01	mapflag	snow
+gef_fild02	mapflag	snow
+gef_fild03	mapflag	snow
+gef_fild04	mapflag	snow
+gef_fild05	mapflag	snow
+gef_fild06	mapflag	snow
+gef_fild07	mapflag	snow
+gef_fild08	mapflag	snow
+gef_fild09	mapflag	snow
+gef_fild10	mapflag	snow
+gef_fild11	mapflag	snow
+gef_fild12	mapflag	snow
+gef_fild13	mapflag	snow
+gef_fild14	mapflag	snow
+gef_tower	mapflag	snow
+geffen	mapflag	snow
+geffen_in	mapflag	snow
+gl_cas01	mapflag	snow
+gl_cas02	mapflag	snow
+gl_church	mapflag	snow
+gl_chyard	mapflag	snow
+gl_dun01	mapflag	snow
+gl_dun02	mapflag	snow
+gl_in01	mapflag	snow
+gl_knt01	mapflag	snow
+gl_knt02	mapflag	snow
+gl_prison	mapflag	snow
+gl_prison1	mapflag	snow
+gl_sew01	mapflag	snow
+gl_sew02	mapflag	snow
+gl_sew03	mapflag	snow
+gl_sew04	mapflag	snow
+gl_step	mapflag	snow
+glast_01	mapflag	snow
+in_hunter	mapflag	snow
+in_moc_16	mapflag	snow
+in_orcs01	mapflag	snow
+in_sphinx1	mapflag	snow
+in_sphinx2	mapflag	snow
+in_sphinx3	mapflag	snow
+in_sphinx4	mapflag	snow
+in_sphinx5	mapflag	snow
+iz_dun00	mapflag	snow
+iz_dun01	mapflag	snow
+iz_dun02	mapflag	snow
+iz_dun03	mapflag	snow
+iz_dun04	mapflag	snow
+izlu2dun	mapflag	snow
+izlude	mapflag	snow
+izlude_in	mapflag	snow
+job_thief1	mapflag	snow
+mjo_dun01	mapflag	snow
+mjo_dun02	mapflag	snow
+mjo_dun03	mapflag	snow
+mjolnir_01	mapflag	snow
+mjolnir_02	mapflag	snow
+mjolnir_03	mapflag	snow
+mjolnir_04	mapflag	snow
+mjolnir_05	mapflag	snow
+mjolnir_06	mapflag	snow
+mjolnir_07	mapflag	snow
+mjolnir_08	mapflag	snow
+mjolnir_09	mapflag	snow
+mjolnir_10	mapflag	snow
+mjolnir_11	mapflag	snow
+mjolnir_12	mapflag	snow
+moc_castle	mapflag	snow
+moc_fild01	mapflag	snow
+moc_fild02	mapflag	snow
+moc_fild03	mapflag	snow
+moc_fild07	mapflag	snow
+moc_fild11	mapflag	snow
+moc_fild12	mapflag	snow
+moc_fild13	mapflag	snow
+moc_fild16	mapflag	snow
+moc_fild17	mapflag	snow
+moc_fild18	mapflag	snow
+moc_fild19	mapflag	snow
+moc_pryd01	mapflag	snow
+moc_pryd02	mapflag	snow
+moc_pryd03	mapflag	snow
+moc_pryd04	mapflag	snow
+moc_pryd05	mapflag	snow
+moc_pryd06	mapflag	snow
+moc_prydb1	mapflag	snow
+moc_ruins	mapflag	snow
+monk_in	mapflag	snow
+morocc	mapflag	snow
+morocc_in	mapflag	snow
+new_zone01	mapflag	snow
+new_zone02	mapflag	snow
+new_zone03	mapflag	snow
+new_zone04	mapflag	snow
+new_1-1	mapflag	snow
+new_1-2	mapflag	snow
+new_1-3	mapflag	snow
+new_1-4	mapflag	snow
+new_2-1	mapflag	snow
+new_2-2	mapflag	snow
+new_2-3	mapflag	snow
+new_2-4	mapflag	snow
+new_3-1	mapflag	snow
+new_3-2	mapflag	snow
+new_3-3	mapflag	snow
+new_3-4	mapflag	snow
+new_4-1	mapflag	snow
+new_4-2	mapflag	snow
+new_4-3	mapflag	snow
+new_4-4	mapflag	snow
+new_5-1	mapflag	snow
+new_5-2	mapflag	snow
+new_5-3	mapflag	snow
+new_5-4	mapflag	snow
+orcsdun01	mapflag	snow
+orcsdun02	mapflag	snow
+ordeal_1-1	mapflag	snow
+ordeal_1-2	mapflag	snow
+ordeal_2-1	mapflag	snow
+ordeal_2-2	mapflag	snow
+ordeal_3-1	mapflag	snow
+ordeal_3-2	mapflag	snow
+pay_arche	mapflag	snow
+pay_dun00	mapflag	snow
+pay_dun01	mapflag	snow
+pay_dun02	mapflag	snow
+pay_dun03	mapflag	snow
+pay_dun04	mapflag	snow
+pay_fild01	mapflag	snow
+pay_fild02	mapflag	snow
+pay_fild03	mapflag	snow
+pay_fild04	mapflag	snow
+pay_fild05	mapflag	snow
+pay_fild06	mapflag	snow
+pay_fild07	mapflag	snow
+pay_fild08	mapflag	snow
+pay_fild09	mapflag	snow
+pay_fild10	mapflag	snow
+pay_fild11	mapflag	snow
+prontera	mapflag	snow
+prt_are_in	mapflag	snow
+prt_are01	mapflag	snow
+prt_castle	mapflag	snow
+prt_church	mapflag	snow
+prt_fild00	mapflag	snow
+prt_fild01	mapflag	snow
+prt_fild02	mapflag	snow
+prt_fild03	mapflag	snow
+prt_fild04	mapflag	snow
+prt_fild05	mapflag	snow
+prt_fild06	mapflag	snow
+prt_fild07	mapflag	snow
+prt_fild08	mapflag	snow
+prt_fild09	mapflag	snow
+prt_fild10	mapflag	snow
+prt_fild11	mapflag	snow
+prt_in	mapflag	snow
+prt_maze01	mapflag	snow
+prt_maze02	mapflag	snow
+prt_maze03	mapflag	snow
+prt_monk	mapflag	snow
+prt_sewb1	mapflag	snow
+prt_sewb2	mapflag	snow
+prt_sewb3	mapflag	snow
+prt_sewb4	mapflag	snow
+pvp_room	mapflag	snow
+pvp_2vs2	mapflag	snow
+pvp_c_room	mapflag	snow
+pvp_n_1-1	mapflag	snow
+pvp_n_1-2	mapflag	snow
+pvp_n_1-3	mapflag	snow
+pvp_n_1-4	mapflag	snow
+pvp_n_1-5	mapflag	snow
+pvp_n_2-1	mapflag	snow
+pvp_n_2-2	mapflag	snow
+pvp_n_2-3	mapflag	snow
+pvp_n_2-4	mapflag	snow
+pvp_n_2-5	mapflag	snow
+pvp_n_3-1	mapflag	snow
+pvp_n_3-2	mapflag	snow
+pvp_n_3-3	mapflag	snow
+pvp_n_3-4	mapflag	snow
+pvp_n_3-5	mapflag	snow
+pvp_n_4-1	mapflag	snow
+pvp_n_4-2	mapflag	snow
+pvp_n_4-3	mapflag	snow
+pvp_n_4-4	mapflag	snow
+pvp_n_4-5	mapflag	snow
+pvp_n_5-1	mapflag	snow
+pvp_n_5-2	mapflag	snow
+pvp_n_5-3	mapflag	snow
+pvp_n_5-4	mapflag	snow
+pvp_n_5-5	mapflag	snow
+pvp_n_6-1	mapflag	snow
+pvp_n_6-2	mapflag	snow
+pvp_n_6-3	mapflag	snow
+pvp_n_6-4	mapflag	snow
+pvp_n_6-5	mapflag	snow
+pvp_n_7-1	mapflag	snow
+pvp_n_7-2	mapflag	snow
+pvp_n_7-3	mapflag	snow
+pvp_n_7-4	mapflag	snow
+pvp_n_7-5	mapflag	snow
+pvp_n_8-1	mapflag	snow
+pvp_n_8-2	mapflag	snow
+pvp_n_8-3	mapflag	snow
+pvp_n_8-4	mapflag	snow
+pvp_n_8-5	mapflag	snow
+pvp_n_room	mapflag	snow
+pvp_y_1-1	mapflag	snow
+pvp_y_1-2	mapflag	snow
+pvp_y_1-3	mapflag	snow
+pvp_y_1-4	mapflag	snow
+pvp_y_1-5	mapflag	snow
+pvp_y_2-1	mapflag	snow
+pvp_y_2-2	mapflag	snow
+pvp_y_2-3	mapflag	snow
+pvp_y_2-4	mapflag	snow
+pvp_y_2-5	mapflag	snow
+pvp_y_3-1	mapflag	snow
+pvp_y_3-2	mapflag	snow
+pvp_y_3-3	mapflag	snow
+pvp_y_3-4	mapflag	snow
+pvp_y_3-5	mapflag	snow
+pvp_y_4-1	mapflag	snow
+pvp_y_4-2	mapflag	snow
+pvp_y_4-3	mapflag	snow
+pvp_y_4-4	mapflag	snow
+pvp_y_4-5	mapflag	snow
+pvp_y_5-1	mapflag	snow
+pvp_y_5-2	mapflag	snow
+pvp_y_5-3	mapflag	snow
+pvp_y_5-4	mapflag	snow
+pvp_y_5-5	mapflag	snow
+pvp_y_6-1	mapflag	snow
+pvp_y_6-2	mapflag	snow
+pvp_y_6-3	mapflag	snow
+pvp_y_6-4	mapflag	snow
+pvp_y_6-5	mapflag	snow
+pvp_y_7-1	mapflag	snow
+pvp_y_7-2	mapflag	snow
+pvp_y_7-3	mapflag	snow
+pvp_y_7-4	mapflag	snow
+pvp_y_7-5	mapflag	snow
+pvp_y_8-1	mapflag	snow
+pvp_y_8-2	mapflag	snow
+pvp_y_8-3	mapflag	snow
+pvp_y_8-4	mapflag	snow
+pvp_y_8-5	mapflag	snow
+pvp_y_room	mapflag	snow
+sword_1-1	mapflag	snow
+sword_2-1	mapflag	snow
+sword_3-1	mapflag	snow
+treasure01	mapflag	snow
+treasure02	mapflag	snow
+xmas	mapflag	snow
+xmas_dun01	mapflag	snow
+xmas_dun02	mapflag	snow
+xmas_fild01	mapflag	snow
+xmas_in	mapflag	snow
+beach_dun	mapflag	snow
+beach_dun2	mapflag	snow
+beach_dun3	mapflag	snow
+cmd_fild01	mapflag	snow
+cmd_fild02	mapflag	snow
+cmd_fild03	mapflag	snow
+cmd_fild04	mapflag	snow
+cmd_fild05	mapflag	snow
+cmd_fild06	mapflag	snow
+cmd_fild07	mapflag	snow
+cmd_fild08	mapflag	snow
+cmd_fild09	mapflag	snow
+cmd_in01	mapflag	snow
+cmd_in02	mapflag	snow
+comodo	mapflag	snow
+quiz_00	mapflag	snow
+quiz_01	mapflag	snow
+g_room1-1	mapflag	snow
+g_room1-2	mapflag	snow
+g_room1-3	mapflag	snow
+g_room2	mapflag	snow
+tur_dun01	mapflag	snow
+tur_dun02	mapflag	snow
+tur_dun03	mapflag	snow
+tur_dun04	mapflag	snow
+tur_dun05	mapflag	snow
+tur_dun06	mapflag	snow
+alde_gld	mapflag	snow
+aldeg_cas01	mapflag	snow
+aldeg_cas02	mapflag	snow
+aldeg_cas03	mapflag	snow
+aldeg_cas04	mapflag	snow
+aldeg_cas05	mapflag	snow
+gefg_cas01	mapflag	snow
+gefg_cas02	mapflag	snow
+gefg_cas03	mapflag	snow
+gefg_cas04	mapflag	snow
+gefg_cas05	mapflag	snow
+gld_dun01	mapflag	snow
+gld_dun02	mapflag	snow
+gld_dun03	mapflag	snow
+gld_dun04	mapflag	snow
+guild_room	mapflag	snow
+guild_vs1	mapflag	snow
+guild_vs2	mapflag	snow
+guild_vs3	mapflag	snow
+guild_vs4	mapflag	snow
+guild_vs5	mapflag	snow
+guild_vs1-1	mapflag	snow
+guild_vs1-2	mapflag	snow
+guild_vs1-3	mapflag	snow
+guild_vs1-4	mapflag	snow
+guild_vs2-1	mapflag	snow
+guild_vs2-2	mapflag	snow
+job_hunte	mapflag	snow
+job_knt	mapflag	snow
+job_prist	mapflag	snow
+job_sword1	mapflag	snow
+job_wiz	mapflag	snow
+pay_gld	mapflag	snow
+payg_cas01	mapflag	snow
+payg_cas02	mapflag	snow
+payg_cas03	mapflag	snow
+payg_cas04	mapflag	snow
+payg_cas05	mapflag	snow
+prt_gld	mapflag	snow
+prtg_cas01	mapflag	snow
+prtg_cas02	mapflag	snow
+prtg_cas03	mapflag	snow
+prtg_cas04	mapflag	snow
+prtg_cas05	mapflag	snow
+alde_alche	mapflag	snow
+in_rogue	mapflag	snow
+job_cru	mapflag	snow
+job_duncer	mapflag	snow
+job_monk	mapflag	snow
+job_sage	mapflag	snow
+mag_dun01	mapflag	snow
+mag_dun02	mapflag	snow
+monk_test	mapflag	snow
+quiz_test	mapflag	snow
+yuno	mapflag	snow
+yuno_fild01	mapflag	snow
+yuno_fild02	mapflag	snow
+yuno_fild03	mapflag	snow
+yuno_fild04	mapflag	snow
+yuno_in01	mapflag	snow
+yuno_in02	mapflag	snow
+yuno_in03	mapflag	snow
+yuno_in04	mapflag	snow
+yuno_in05	mapflag	snow
+ama_dun01	mapflag	snow
+ama_dun02	mapflag	snow
+ama_dun03	mapflag	snow
+ama_fild01	mapflag	snow
+ama_in01	mapflag	snow
+ama_in02	mapflag	snow
+ama_test	mapflag	snow
+amatsu	mapflag	snow
+gon_dun01	mapflag	snow
+gon_dun02	mapflag	snow
+gon_dun03	mapflag	snow
+gon_fild01	mapflag	snow
+gon_in	mapflag	snow
+gon_test	mapflag	snow
+gonryun	mapflag	snow
+sec_in01	mapflag	snow
+sec_in02	mapflag	snow
+sec_pri	mapflag	snow
+umbala	mapflag	snow
+um_dun01	mapflag	snow
+um_dun02	mapflag	snow
+um_fild01	mapflag	snow
+um_fild02	mapflag	snow
+um_fild03	mapflag	snow
+um_fild04	mapflag	snow
+um_in	mapflag	snow
+niflheim	mapflag	snow
+nif_fild01	mapflag	snow
+nif_fild02	mapflag	snow
+nif_in	mapflag	snow
+yggdrasil01	mapflag	snow
+valkyrie	mapflag	snow
+himinn	mapflag	snow
+lou_in01	mapflag	snow
+lou_in02	mapflag	snow
+lou_dun03	mapflag	snow
+lou_dun02	mapflag	snow
+lou_dun01	mapflag	snow
+lou_fild01	mapflag	snow
+louyang	mapflag	snow
+n_castle	mapflag	snow
+nguild_gef	mapflag	snow
+nguild_prt	mapflag	snow
+nguild_pay	mapflag	snow
+nguild_alde	mapflag	snow
+jawaii	mapflag	snow
+jawaii_in	mapflag	snow
+gefenia01	mapflag	snow
+gefenia02	mapflag	snow
+gefenia03	mapflag	snow
+gefenia04	mapflag	snow
+payon	mapflag	snow
+payon_in01	mapflag	snow
+payon_in02	mapflag	snow
+payon_in03	mapflag	snow
+ayothaya	mapflag	snow
+ayo_in01	mapflag	snow
+ayo_in02	mapflag	snow
+ayo_fild01	mapflag	snow
+ayo_fild02	mapflag	snow
+ayo_dun01	mapflag	snow
+ayo_dun02	mapflag	snow
+que_god01	mapflag	snow
+que_god02	mapflag	snow
+yuno_fild05	mapflag	snow
+yuno_fild07	mapflag	snow
+yuno_fild08	mapflag	snow
+yuno_fild09	mapflag	snow
+yuno_fild11	mapflag	snow
+yuno_fild12	mapflag	snow
+alde_tt02	mapflag	snow
+turbo_n_1	mapflag	snow
+turbo_n_4	mapflag	snow
+turbo_n_8	mapflag	snow
+turbo_n_16	mapflag	snow
+turbo_e_4	mapflag	snow
+turbo_e_8	mapflag	snow
+turbo_e_16	mapflag	snow
+turbo_room	mapflag	snow
+airplane	mapflag	snow
+airport	mapflag	snow
+einbech	mapflag	snow
+einbroch	mapflag	snow
+ein_dun01	mapflag	snow
+ein_dun02	mapflag	snow
+ein_fild06	mapflag	snow
+ein_fild07	mapflag	snow
+ein_fild08	mapflag	snow
+ein_fild09	mapflag	snow
+ein_fild10	mapflag	snow
+ein_in01	mapflag	snow
+que_sign01	mapflag	snow
+que_sign02	mapflag	snow
+ein_fild03	mapflag	snow
+ein_fild04	mapflag	snow
+lhz_fild02	mapflag	snow
+lhz_fild03	mapflag	snow
+yuno_pre	mapflag	snow
+lhz_fild01	mapflag	snow
+lighthalzen	mapflag	snow
+lhz_in01	mapflag	snow
+lhz_in02	mapflag	snow
+lhz_in03	mapflag	snow
+lhz_que01	mapflag	snow
+lhz_dun01	mapflag	snow
+lhz_dun02	mapflag	snow
+lhz_dun03	mapflag	snow
+lhz_cube	mapflag	snow
+juperos_01	mapflag	snow
+juperos_02	mapflag	snow
+jupe_area1	mapflag	snow
+jupe_area2	mapflag	snow
+jupe_core	mapflag	snow
+jupe_ele	mapflag	snow
+jupe_ele_r	mapflag	snow
+jupe_gate	mapflag	snow
+y_airport	mapflag	snow
+lhz_airport	mapflag	snow
+airplane_01	mapflag	snow
+jupe_cave	mapflag	snow
+quiz_02	mapflag	snow
+hu_fild07	mapflag	snow
+hu_fild05	mapflag	snow
+hu_fild04	mapflag	snow
+hu_fild01	mapflag	snow
+yuno_fild06	mapflag	snow
+job_soul	mapflag	snow
+job_star	mapflag	snow
+que_job01	mapflag	snow
+que_job02	mapflag	snow
+que_job03	mapflag	snow
+abyss_01	mapflag	snow
+abyss_02	mapflag	snow
+abyss_03	mapflag	snow
+thana_step	mapflag	snow
+thana_boss	mapflag	snow
+tha_scene01	mapflag	snow
+tha_t01	mapflag	snow
+tha_t02	mapflag	snow
+tha_t03	mapflag	snow
+tha_t04	mapflag	snow
+tha_t07	mapflag	snow
+tha_t05	mapflag	snow
+tha_t06	mapflag	snow
+tha_t08	mapflag	snow
+tha_t09	mapflag	snow
+tha_t10	mapflag	snow
+tha_t11	mapflag	snow
+tha_t12	mapflag	snow
+auction_01	mapflag	snow
+auction_02	mapflag	snow
+alde_tt03	mapflag	snow
+hugel	mapflag	snow
+hu_in01	mapflag	snow
+que_bingo	mapflag	snow
+que_hugel	mapflag	snow
+p_track01	mapflag	snow
+p_track02	mapflag	snow
+odin_tem01	mapflag	snow
+odin_tem02	mapflag	snow
+odin_tem03	mapflag	snow
+hu_fild02	mapflag	snow
+hu_fild03	mapflag	snow
+hu_fild06	mapflag	snow
+ein_fild01	mapflag	snow
+ein_fild02	mapflag	snow
+ein_fild05	mapflag	snow
+yuno_fild10	mapflag	snow
+kh_kiehl02	mapflag	snow
+kh_kiehl01	mapflag	snow
+kh_dun02	mapflag	snow
+kh_dun01	mapflag	snow
+kh_mansion	mapflag	snow
+kh_rossi	mapflag	snow
+kh_school	mapflag	snow
+kh_vila	mapflag	snow
+que_ng	mapflag	snow
+rachel	mapflag	snow
+ra_in01	mapflag	snow
+ra_fild01	mapflag	snow
+ra_fild02	mapflag	snow
+ra_fild03	mapflag	snow
+ra_fild04	mapflag	snow
+ra_fild05	mapflag	snow
+ra_fild06	mapflag	snow
+ra_fild07	mapflag	snow
+ra_fild08	mapflag	snow
+ra_fild09	mapflag	snow
+ra_fild10	mapflag	snow
+ra_fild11	mapflag	snow
+ra_fild12	mapflag	snow
+ra_fild13	mapflag	snow
+ra_san01	mapflag	snow
+ra_san02	mapflag	snow
+ra_san03	mapflag	snow
+ra_san04	mapflag	snow
+ra_san05	mapflag	snow
+ra_temin	mapflag	snow
+ra_temple	mapflag	snow
+ra_temsky	mapflag	snow
+que_rachel	mapflag	snow
+que_san04	mapflag	snow
+ice_dun01	mapflag	snow
+ice_dun02	mapflag	snow
+ice_dun03	mapflag	snow
+ice_dun04	mapflag	snow
+que_thor	mapflag	snow
+thor_camp	mapflag	snow
+thor_v01	mapflag	snow
+thor_v02	mapflag	snow
+thor_v03	mapflag	snow
+veins	mapflag	snow
+ve_in	mapflag	snow
+ve_in02	mapflag	snow
+ve_fild01	mapflag	snow
+ve_fild02	mapflag	snow
+ve_fild03	mapflag	snow
+ve_fild04	mapflag	snow
+ve_fild05	mapflag	snow
+ve_fild06	mapflag	snow
+ve_fild07	mapflag	snow
+nameless_i	mapflag	snow
+nameless_n	mapflag	snow
+nameless_in	mapflag	snow
+abbey01	mapflag	snow
+abbey02	mapflag	snow
+abbey03	mapflag	snow
+poring_w01	mapflag	snow
+poring_w02	mapflag	snow
+06guild_r	mapflag	snow
+06guild_01	mapflag	snow
+06guild_02	mapflag	snow
+06guild_03	mapflag	snow
+06guild_04	mapflag	snow
+06guild_05	mapflag	snow
+06guild_06	mapflag	snow
+06guild_07	mapflag	snow
+06guild_08	mapflag	snow
+z_agit	mapflag	snow
+que_temsky	mapflag	snow
+itemmall	mapflag	snow
+bossnia_01	mapflag	snow
+bossnia_02	mapflag	snow
+bossnia_03	mapflag	snow
+bossnia_04	mapflag	snow
+moscovia	mapflag	snow
+mosk_in	mapflag	snow
+mosk_ship	mapflag	snow
+mosk_fild01	mapflag	snow
+mosk_fild02	mapflag	snow
+mosk_dun01	mapflag	snow
+mosk_dun02	mapflag	snow
+mosk_dun03	mapflag	snow
+mosk_que	mapflag	snow
+schg_cas01	mapflag	snow
+schg_cas02	mapflag	snow
+schg_cas03	mapflag	snow
+schg_cas04	mapflag	snow
+schg_cas05	mapflag	snow
+sch_gld	mapflag	snow
+cave	mapflag	snow
+moc_fild20	mapflag	snow
+moc_fild21	mapflag	snow
+moc_fild22	mapflag	snow
+que_ba	mapflag	snow
+que_moc_16	mapflag	snow
+que_moon	mapflag	snow
+arug_cas01	mapflag	snow
+arug_cas02	mapflag	snow
+arug_cas03	mapflag	snow
+arug_cas04	mapflag	snow
+arug_cas05	mapflag	snow
+aru_gld	mapflag	snow
+bat_room	mapflag	snow
+bat_a01	mapflag	snow
+bat_a02	mapflag	snow
+bat_b01	mapflag	snow
+bat_b02	mapflag	snow
+que_qsch01	mapflag	snow
+que_qsch02	mapflag	snow
+que_qsch03	mapflag	snow
+que_qsch04	mapflag	snow
+que_qsch05	mapflag	snow
+que_qaru01	mapflag	snow
+que_qaru02	mapflag	snow
+que_qaru03	mapflag	snow
+que_qaru04	mapflag	snow
+que_qaru05	mapflag	snow
+1@cata	mapflag	snow
+2@cata	mapflag	snow
+e_tower	mapflag	snow
+1@tower	mapflag	snow
+2@tower	mapflag	snow
+3@tower	mapflag	snow
+4@tower	mapflag	snow
+5@tower	mapflag	snow
+6@tower	mapflag	snow
+mid_camp	mapflag	snow
+mid_campin	mapflag	snow
+man_fild01	mapflag	snow
+man_fild03	mapflag	snow
+spl_fild02	mapflag	snow
+spl_fild03	mapflag	snow
+moc_fild22b	mapflag	snow
+que_dan01	mapflag	snow
+que_dan02	mapflag	snow
+schg_que01	mapflag	snow
+schg_dun01	mapflag	snow
+arug_que01	mapflag	snow
+arug_dun01	mapflag	snow
+1@orcs	mapflag	snow
+2@orcs	mapflag	snow
+bat_c01	mapflag	snow
+bat_c02	mapflag	snow
+bat_c03	mapflag	snow
+1@nyd	mapflag	snow
+2@nyd	mapflag	snow
+nyd_dun01	mapflag	snow
+nyd_dun02	mapflag	snow
+manuk	mapflag	snow
+man_fild02	mapflag	snow
+man_in01	mapflag	snow
+splendide	mapflag	snow
+spl_fild01	mapflag	snow
+spl_in01	mapflag	snow
+spl_in02	mapflag	snow
+job3_arch01	mapflag	snow
+job3_arch02	mapflag	snow
+job3_arch03	mapflag	snow
+job3_guil01	mapflag	snow
+job3_guil02	mapflag	snow
+job3_guil03	mapflag	snow
+job3_rang01	mapflag	snow
+job3_rang02	mapflag	snow
+job3_rune01	mapflag	snow
+job3_rune02	mapflag	snow
+job3_rune03	mapflag	snow
+job3_war01	mapflag	snow
+job3_war02	mapflag	snow
+jupe_core2	mapflag	snow
+moc_para01	mapflag	snow
+brasilis	mapflag	snow
+bra_in01	mapflag	snow
+bra_fild01	mapflag	snow
+bra_dun01	mapflag	snow
+bra_dun02	mapflag	snow
+s_atelier	mapflag	snow
+dicastes01	mapflag	snow
+dicastes02	mapflag	snow
+dic_in01	mapflag	snow
+dic_fild01	mapflag	snow
+dic_fild02	mapflag	snow
+dic_dun01	mapflag	snow
+dic_dun02	mapflag	snow
+job3_gen01	mapflag	snow
+job3_sha01	mapflag	snow
+mora	mapflag	snow
+bif_fild01	mapflag	snow
+bif_fild02	mapflag	snow
+1@mist	mapflag	snow
+dewata	mapflag	snow
+dew_in01	mapflag	snow
+dew_fild01	mapflag	snow
+dew_dun01	mapflag	snow
+dew_dun02	mapflag	snow
+que_house_s	mapflag	snow
+malangdo	mapflag	snow
+mal_in01	mapflag	snow
+mal_in02	mapflag	snow
+mal_dun01	mapflag	snow
+1@pump	mapflag	snow
+2@pump	mapflag	snow
+1@cash	mapflag	snow
+iz_dun05	mapflag	snow
+evt_mobroom	mapflag	snow
+dic_dun03	mapflag	snow
+evt_swar_b	mapflag	snow
+evt_swar_r	mapflag	snow
+evt_swar_s	mapflag	snow
+evt_swar_t	mapflag	snow
+1@lhz	mapflag	snow
+lhz_dun04	mapflag	snow
+que_lhz	mapflag	snow
+gld2_ald	mapflag	snow
+gld2_gef	mapflag	snow
+gld2_pay	mapflag	snow
+gld2_prt	mapflag	snow
+gld_dun01_2	mapflag	snow
+gld_dun02_2	mapflag	snow
+gld_dun03_2	mapflag	snow
+gld_dun04_2	mapflag	snow
+malaya	mapflag	snow
+job_ko	mapflag	snow
+ma_scene01	mapflag	snow
+1@ma_b	mapflag	snow
+1@ma_c	mapflag	snow
+1@ma_h	mapflag	snow
+ma_in01	mapflag	snow
+ma_dun01	mapflag	snow
+ma_fild01	mapflag	snow
+ma_fild02	mapflag	snow
+ma_zif01	mapflag	snow
+ma_zif02	mapflag	snow
+ma_zif03	mapflag	snow
+ma_zif04	mapflag	snow
+ma_zif05	mapflag	snow
+ma_zif06	mapflag	snow
+ma_zif07	mapflag	snow
+ma_zif08	mapflag	snow
+ma_zif09	mapflag	snow
+new_event	mapflag	snow
+eclage	mapflag	snow
+ecl_fild01	mapflag	snow
+ecl_tdun01	mapflag	snow
+ecl_tdun02	mapflag	snow
+ecl_tdun03	mapflag	snow
+ecl_tdun04	mapflag	snow
+que_avan01	mapflag	snow
+1@ecl	mapflag	snow
+ecl_in01	mapflag	snow
+ecl_in02	mapflag	snow
+ecl_in03	mapflag	snow
+ecl_in04	mapflag	snow
+ecl_hub01	mapflag	snow
+moc_prydn1	mapflag	snow
+moc_prydn2	mapflag	snow
+iz_ac01	mapflag	snow
+iz_ac02	mapflag	snow
+treasure_n1	mapflag	snow
+treasure_n2	mapflag	snow
+iz_int	mapflag	snow
+iz_ng01	mapflag	snow
+iz_int01	mapflag	snow
+iz_int02	mapflag	snow
+iz_int03	mapflag	snow
+iz_int04	mapflag	snow
+iz_ac01_a	mapflag	snow
+iz_ac02_a	mapflag	snow
+iz_ac01_b	mapflag	snow
+iz_ac02_b	mapflag	snow
+iz_ac01_c	mapflag	snow
+iz_ac02_c	mapflag	snow
+iz_ac01_d	mapflag	snow
+iz_ac02_d	mapflag	snow
+te_prtcas01	mapflag	snow
+te_prtcas02	mapflag	snow
+te_prtcas03	mapflag	snow
+te_prtcas04	mapflag	snow
+te_prtcas05	mapflag	snow
+te_aldecas1	mapflag	snow
+te_aldecas2	mapflag	snow
+te_aldecas3	mapflag	snow
+te_aldecas4	mapflag	snow
+te_aldecas5	mapflag	snow
+prt_fild08a	mapflag	snow
+prt_fild08b	mapflag	snow
+prt_fild08c	mapflag	snow
+prt_fild08d	mapflag	snow
+izlude_a	mapflag	snow
+izlude_b	mapflag	snow
+izlude_c	mapflag	snow
+izlude_d	mapflag	snow
+te_prt_gld	mapflag	snow
+te_alde_gld	mapflag	snow
+teg_dun01	mapflag	snow
+teg_dun02	mapflag	snow
+1@gl_k	mapflag	snow
+2@gl_k	mapflag	snow
+gl_chyard_	mapflag	snow
+gl_cas02_	mapflag	snow
+evt_bomb	mapflag	snow
+1@def01	mapflag	snow
+1@def02	mapflag	snow
+1@def03	mapflag	snow
+1@gef	mapflag	snow
+1@face	mapflag	snow
+1@sara	mapflag	snow
+1@gef_in	mapflag	snow
+dali	mapflag	snow
+dali02	mapflag	snow
+1@ge_st	mapflag	snow
+1@spa	mapflag	snow
+1@tnm1	mapflag	snow
+1@tnm2	mapflag	snow
+1@tnm3	mapflag	snow
+1@dth1	mapflag	snow
+1@dth2	mapflag	snow
+1@dth3	mapflag	snow
+1@eom	mapflag	snow
+1@jtb	mapflag	snow
+1@rev	mapflag	snow
+1@xm_d	mapflag	snow
+moro_cav	mapflag	snow
+moro_vol	mapflag	snow
+silk_lair	mapflag	snow
+c_tower2_	mapflag	snow
+c_tower3_	mapflag	snow
+1@mcd	mapflag	snow
+ver_eju	mapflag	snow
+ver_tunn	mapflag	snow
+verus03	mapflag	snow
+verus04	mapflag	snow
+job_gun	mapflag	snow
+1@air1	mapflag	snow
+1@air2	mapflag	snow
+1@glast	mapflag	snow
+lhz_dun_n	mapflag	snow
+lhz_d_n2	mapflag	snow
+1@gl_kh	mapflag	snow
+2@gl_kh	mapflag	snow
+1@lab	mapflag	snow
+1@uns	mapflag	snow
+un_bk_q	mapflag	snow
+un_bunker	mapflag	snow
+un_myst	mapflag	snow
+verus01	mapflag	snow
+verus02	mapflag	snow
+paramk	mapflag	snow
+1@ffp	mapflag	snow
+1@infi	mapflag	snow
+1@mir	mapflag	snow
+2@mir	mapflag	snow
+1@sthb	mapflag	snow
+1@sthc	mapflag	snow
+1@sthd	mapflag	snow
+prt_cas	mapflag	snow
+prt_cas_q	mapflag	snow
+prt_prison	mapflag	snow
+prt_lib	mapflag	snow
+prt_lib_q	mapflag	snow
+prt_q	mapflag	snow
+prt_pri00	mapflag	snow
+int_land	mapflag	snow
+int_land01	mapflag	snow
+int_land02	mapflag	snow
+int_land03	mapflag	snow
+int_land04	mapflag	snow
+lasagna	mapflag	snow
+lasa_fild01	mapflag	snow
+lasa_fild02	mapflag	snow
+lasa_dun01	mapflag	snow
+lasa_dun02	mapflag	snow
+lasa_dun03	mapflag	snow
+conch_in	mapflag	snow
+lasa_in01	mapflag	snow
+lasa_dun_q	mapflag	snow
+1@pop1	mapflag	snow
+1@pop2	mapflag	snow
+1@pop3	mapflag	snow
+1@slw	mapflag	snow
+1@swat	mapflag	snow
+que_swat	mapflag	snow
+slabw01	mapflag	snow
+rebel_in	mapflag	snow
+1@md_gef	mapflag	snow
+1@md_pay	mapflag	snow
+har_in01	mapflag	snow
+harboro1	mapflag	snow
+harboro2	mapflag	snow
+rockmi1	mapflag	snow
+rockmi2	mapflag	snow
+rockrdg1	mapflag	snow
+rockrdg2	mapflag	snow
+1@gl_k2	mapflag	snow
+2@gl_k2	mapflag	snow
+1@xm_d2	mapflag	snow
+pay_d03_i	mapflag	snow
+gef_d01_i	mapflag	snow
+ice_d03_i	mapflag	snow
+1@tre	mapflag	snow
+1@begi	mapflag	snow
+tur_d03_i	mapflag	snow
+tur_d04_i	mapflag	snow
+1@crd	mapflag	snow
+ordeal_a00	mapflag	snow
+ordeal_a02	mapflag	snow
+pprontera	mapflag	snow
+niflxmas	mapflag	snow
+sch_lab	mapflag	snow
+nakhyang	mapflag	snow
+lasa_sea	mapflag	snow
+1@drdo	mapflag	snow
+x_lhz	mapflag	snow
+x_prt	mapflag	snow
+x_ra	mapflag	snow
+prt_evt_in	mapflag	snow
+vis_h01	mapflag	snow
+vis_h02	mapflag	snow
+vis_h03	mapflag	snow
+vis_h04	mapflag	snow
+ein_d02_i	mapflag	snow
+com_d02_i	mapflag	snow
+1@soul	mapflag	snow
+star_frst	mapflag	snow
+star_in	mapflag	snow
+2009rwc_01	mapflag	snow
+2009rwc_02	mapflag	snow
+2009rwc_03	mapflag	snow
+2009rwc_04	mapflag	snow
+2009rwc_05	mapflag	snow
+2009rwc_06	mapflag	snow
+2009rwc_07	mapflag	snow
+2009rwc_08	mapflag	snow
+2009rwc_f01	mapflag	snow
+2012rwc_01	mapflag	snow
+2012rwc_02	mapflag	snow
+2012rwc_03	mapflag	snow
+2012rwc_04	mapflag	snow
+2012rwc_05	mapflag	snow
+2012rwc_06	mapflag	snow
+2012rwc_07	mapflag	snow
+2012rwc_08	mapflag	snow
+1@cor	mapflag	snow
+1@os_a	mapflag	snow
+1@os_b	mapflag	snow
+1@rgsr	mapflag	snow
+gl_cas01_	mapflag	snow
+mag_dun03	mapflag	snow
+pub_cat	mapflag	snow
+rgsr_in	mapflag	snow
+sp_cor	mapflag	snow
+sp_os	mapflag	snow
+sp_rudus	mapflag	snow
+sp_rudus2	mapflag	snow
+sp_rudus3	mapflag	snow
+1@bamn	mapflag	snow
+1@bamq	mapflag	snow
+1@ghg	mapflag	snow
+1@herbs	mapflag	snow
+1@lost	mapflag	snow
+ba_2whs01	mapflag	snow
+ba_2whs02	mapflag	snow
+ba_bath	mapflag	snow
+ba_in01	mapflag	snow
+ba_lib	mapflag	snow
+ba_maison	mapflag	snow
+ba_pw01	mapflag	snow
+ba_pw02	mapflag	snow
+ba_pw03	mapflag	snow
+1@odin	mapflag	snow
+ba_chess	mapflag	snow
+ba_go	mapflag	snow
+ba_lost	mapflag	snow
+prt_mz03_i	mapflag	snow
+iz_d04_i	mapflag	snow
+iz_d05_i	mapflag	snow
+1@4win	mapflag	snow
+1@4mag	mapflag	snow
+1@4mst	mapflag	snow
+1@4sac	mapflag	snow
+1@4tro	mapflag	snow
+1@4inq	mapflag	snow
+1@4cdn	mapflag	snow
+1@4igd	mapflag	snow
+1@4drk	mapflag	snow
+job4_bio	mapflag	snow
+job4_mag	mapflag	snow
+job4_tro	mapflag	snow
+1@ge_sn	mapflag	snow
+1@mjo1	mapflag	snow
+1@mjo2	mapflag	snow
+1@spa2	mapflag	snow
+1@thts	mapflag	snow
+2@thts	mapflag	snow
+3@thts	mapflag	snow
+4@thts	mapflag	snow
+5@thts	mapflag	snow
+6@thts	mapflag	snow
+7@thts	mapflag	snow
+8@thts	mapflag	snow
+1@gl_he	mapflag	snow
+1@gl_he2	mapflag	snow
+1@gl_prq	mapflag	snow
+1@gol1	mapflag	snow
+1@gol2	mapflag	snow
+1@halo	mapflag	snow
+1@ch_t	mapflag	snow
+2@ch_t	mapflag	snow
+3@ch_t	mapflag	snow
+abyss_04	mapflag	snow
+ein_dun03	mapflag	snow
+odin_past	mapflag	snow
+grademk	mapflag	snow
+sp_rudus4	mapflag	snow
+amicitia1	mapflag	snow
+amicitia2	mapflag	snow
+nif_dun01	mapflag	snow
+nif_dun02	mapflag	snow
+e_hugel	mapflag	snow
+tra_fild	mapflag	snow
+1@adv	mapflag	snow
+1@advs	mapflag	snow
+1@nyr	mapflag	snow
+1@oz	mapflag	snow
+1@tcamp	mapflag	snow
+2@nyr	mapflag	snow
+gw_fild01	mapflag	snow
+gw_fild02	mapflag	snow
+oz_dun01	mapflag	snow
+oz_dun02	mapflag	snow
+que_thr	mapflag	snow
+wolfvill	mapflag	snow
+1@ch_u	mapflag	snow
+ant_d02_i	mapflag	snow
+verus02_a	mapflag	snow
+verus02_b	mapflag	snow
+tur_d04ia	mapflag	snow
+tur_d04ib	mapflag	snow
+icecastle	mapflag	snow
+icas_in	mapflag	snow
+jor_tail	mapflag	snow
+jor_back1	mapflag	snow
+jor_back2	mapflag	snow
+jor_back3	mapflag	snow
+jor_nest	mapflag	snow
+jor_dun01	mapflag	snow
+jor_dun02	mapflag	snow
+jor_dun03	mapflag	snow
+jor_ab01	mapflag	snow
+jor_ab02	mapflag	snow
+jor_que	mapflag	snow
+air_if	mapflag	snow
+1@exhn	mapflag	snow
+1@exds	mapflag	snow
+2@exds	mapflag	snow
+1@exse	mapflag	snow
+1@exnw	mapflag	snow
+1@exsr	mapflag	snow
+1@exsh	mapflag	snow
+bl_grass	mapflag	snow
+bl_lava	mapflag	snow
+bl_ice	mapflag	snow
+bl_death	mapflag	snow
+bl_soul	mapflag	snow
+bl_temple	mapflag	snow
+bl_venom	mapflag	snow
+clock_01	mapflag	snow
+rag_fes	mapflag	snow
+rag_fes_a	mapflag	snow
+memohall	mapflag	snow
+1@dime	mapflag	snow
+prt_elib	mapflag	snow
+1@vrcas	mapflag	snow
+1@vrev	mapflag	snow
+1@vrgen	mapflag	snow
+1@vrpo	mapflag	snow
+1@vrac1	mapflag	snow
+1@vrac2	mapflag	snow
+1@vrclo	mapflag	snow
+1@vrhha	mapflag	snow
+2@vrclo	mapflag	snow
+1@pdb	mapflag	snow
+airplane2	mapflag	snow
+vr_bob	mapflag	snow
+hero_dun1	mapflag	snow
+hero_ent1	mapflag	snow
+hero_ent2	mapflag	snow
+hero_ent3	mapflag	snow
+hero_in1	mapflag	snow
+hero_in2	mapflag	snow
+hero_in3	mapflag	snow
+hero_in4	mapflag	snow
+hero_lb	mapflag	snow
+hero_out1	mapflag	snow
+hero_out2	mapflag	snow
+hero_out3	mapflag	snow
+hero_out4	mapflag	snow
+hero_tra	mapflag	snow
+herosria	mapflag	snow
+mjo_wst01	mapflag	snow
+ra_pol01	mapflag	snow
+1@20cn1	mapflag	snow
+1@20cn2	mapflag	snow
+1@slug	mapflag	snow
+1@twas	mapflag	snow
+1@twbs	mapflag	snow
+1@twig	mapflag	snow
+1@twsd	mapflag	snow
+icas_in2	mapflag	snow
+jor_back4	mapflag	snow
+jor_back5	mapflag	snow
+jor_back6	mapflag	snow
+jor_maze	mapflag	snow
+jor_root1	mapflag	snow
+jor_root2	mapflag	snow
+jor_root3	mapflag	snow
+jor_safty1	mapflag	snow
+jor_safty2	mapflag	snow
+jor_sanct	mapflag	snow
+jor_twice	mapflag	snow
+jor_twig	mapflag	snow
+bl_depth1	mapflag	snow
+1@ba_go	mapflag	snow
+1@f_lake	mapflag	snow
+for_dun01	mapflag	snow
+for_dun02	mapflag	snow
+t_garden	mapflag	snow
+1@vrpop	mapflag	snow
+2@vrpop	mapflag	snow
+3@vrpop	mapflag	snow
+bl_depth2	mapflag	snow
+1@vrsn	mapflag	snow
+1@ep21a	mapflag	snow
+1@ep21b	mapflag	snow
+1@ep21c	mapflag	snow
+1@mdtem	mapflag	snow
+1@twbs2	mapflag	snow
+1@wtgs	mapflag	snow
+2@mdtem	mapflag	snow
+jalbe_in	mapflag	snow
+jor_albe	mapflag	snow
+jor_base	mapflag	snow
+jor_crk	mapflag	snow
+jor_crk_p	mapflag	snow
+jor_mbase	mapflag	snow
+jor_raise1	mapflag	snow
+jor_raise2	mapflag	snow
+jor_tmple1	mapflag	snow
+jor_tmple2	mapflag	snow
+luna_sf1	mapflag	snow
+luna_sf2	mapflag	snow
+mbase_in	mapflag	snow
+prt_mk	mapflag	snow
+moc_akhet	mapflag	snow
+nif_fild03	mapflag	snow
+iz_in_a	mapflag	snow
+iz_in_b	mapflag	snow
+iz_in_c	mapflag	snow
+iz_in_d	mapflag	snow
+jor_sklf1	mapflag	snow
+jor_sklf2	mapflag	snow
+cmd_bhole	mapflag	snow
+1@ch1a	mapflag	snow
+1@ch1b	mapflag	snow
+ch1_dw	mapflag	snow
+ch1_gef_in	mapflag	snow
+ch1_geffen	mapflag	snow
+ch1_gfn01	mapflag	snow
+ch1_gfn03	mapflag	snow
+ch1_que01	mapflag	snow
+ch1_sf01	mapflag	snow
+ch1_sf02	mapflag	snow
+ch1_sf03	mapflag	snow
+ch1_vrgef1	mapflag	snow
+ch1_vrgef2	mapflag	snow
+hem_dun01	mapflag	snow
+hem_dun02	mapflag	snow
+hem_fild	mapflag	snow
+mu_fild01	mapflag	snow
+uknw_ruin	mapflag	snow
+uknw_ruin2	mapflag	snow
+ygg_edge	mapflag	snow
+ygg_fruit	mapflag	snow
+ygg_roots	mapflag	snow
+httyd_01	mapflag	snow
+httyd_02	mapflag	snow
+vr_po	mapflag	snow
+vr_pop1	mapflag	snow
+vr_pop2	mapflag	snow
+vr_pop3	mapflag	snow
+vr_clo1	mapflag	snow
+vr_clo2	mapflag	snow
+vr_gen	mapflag	snow
+vr_cas	mapflag	snow
+2025arena1	mapflag	snow
+2025arena2	mapflag	snow
+2025arena3	mapflag	snow
+2025arena4	mapflag	snow
+2025arena5	mapflag	snow
+25ros03_01	mapflag	snow
+ch1zero1	mapflag	snow
+ch1zero2	mapflag	snow
+ch1zero3	mapflag	snow
+ch1zero4	mapflag	snow
+ch1fild1	mapflag	snow
+force_map1	mapflag	snow
+force_map2	mapflag	snow
+force_map3	mapflag	snow
+
+// --- Os Poring Noel ----------------------------------------
+alb_ship,0,0	monster	--ja--	1062,50,60000,30000
+alde_dun01,0,0	monster	--ja--	1062,50,60000,30000
+alde_dun02,0,0	monster	--ja--	1062,50,60000,30000
+alde_dun03,0,0	monster	--ja--	1062,50,60000,30000
+alde_dun04,0,0	monster	--ja--	1062,50,60000,30000
+anthell01,0,0	monster	--ja--	1062,50,60000,30000
+anthell02,0,0	monster	--ja--	1062,50,60000,30000
+c_tower1,0,0	monster	--ja--	1062,50,60000,30000
+c_tower2,0,0	monster	--ja--	1062,50,60000,30000
+c_tower3,0,0	monster	--ja--	1062,50,60000,30000
+c_tower4,0,0	monster	--ja--	1062,50,60000,30000
+gef_dun00,0,0	monster	--ja--	1062,50,60000,30000
+gef_dun01,0,0	monster	--ja--	1062,50,60000,30000
+gef_dun02,0,0	monster	--ja--	1062,50,60000,30000
+gef_dun03,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild00,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild01,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild02,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild03,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild04,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild05,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild06,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild07,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild08,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild09,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild10,0,0	monster	--ja--	1062,50,60000,30000
+gef_fild11,0,0	monster	--ja--	1062,50,60000,30000
+gl_cas01,0,0	monster	--ja--	1062,50,60000,30000
+gl_cas02,0,0	monster	--ja--	1062,50,60000,30000
+gl_church,0,0	monster	--ja--	1062,50,60000,30000
+gl_chyard,0,0	monster	--ja--	1062,50,60000,30000
+gl_dun01,0,0	monster	--ja--	1062,50,60000,30000
+gl_dun02,0,0	monster	--ja--	1062,50,60000,30000
+gl_in01,0,0	monster	--ja--	1062,50,60000,30000
+gl_knt01,0,0	monster	--ja--	1062,50,60000,30000
+gl_knt02,0,0	monster	--ja--	1062,50,60000,30000
+gl_prison,0,0	monster	--ja--	1062,50,60000,30000
+gl_prison1,0,0	monster	--ja--	1062,50,60000,30000
+gl_sew01,0,0	monster	--ja--	1062,50,60000,30000
+gl_sew02,0,0	monster	--ja--	1062,50,60000,30000
+gl_sew03,0,0	monster	--ja--	1062,50,60000,30000
+gl_sew04,0,0	monster	--ja--	1062,50,60000,30000
+gl_step,0,0	monster	--ja--	1062,50,60000,30000
+glast_01,0,0	monster	--ja--	1062,50,60000,30000
+in_sphinx1,0,0	monster	--ja--	1062,50,60000,30000
+in_sphinx2,0,0	monster	--ja--	1062,50,60000,30000
+in_sphinx3,0,0	monster	--ja--	1062,50,60000,30000
+in_sphinx4,0,0	monster	--ja--	1062,50,60000,30000
+in_sphinx5,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun00,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun01,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun02,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun03,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun04,0,0	monster	--ja--	1062,50,60000,30000
+mjo_dun01,0,0	monster	--ja--	1062,50,60000,30000
+mjo_dun02,0,0	monster	--ja--	1062,50,60000,30000
+mjo_dun03,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_01,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_02,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_03,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_04,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_05,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_06,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_07,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_08,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_09,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_10,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_11,0,0	monster	--ja--	1062,50,60000,30000
+mjolnir_12,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild01,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild02,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild03,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild07,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild11,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild12,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild13,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild16,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild17,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild18,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd01,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd02,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd03,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd04,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd05,0,0	monster	--ja--	1062,50,60000,30000
+moc_pryd06,0,0	monster	--ja--	1062,50,60000,30000
+new_1-3,0,0	monster	--ja--	1062,50,60000,30000
+orcsdun01,0,0	monster	--ja--	1062,50,60000,30000
+orcsdun02,0,0	monster	--ja--	1062,50,60000,30000
+pay_dun00,0,0	monster	--ja--	1062,50,60000,30000
+pay_dun01,0,0	monster	--ja--	1062,50,60000,30000
+pay_dun02,0,0	monster	--ja--	1062,50,60000,30000
+pay_dun03,0,0	monster	--ja--	1062,50,60000,30000
+pay_dun04,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild01,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild02,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild03,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild04,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild06,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild07,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild08,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild09,0,0	monster	--ja--	1062,50,60000,30000
+pay_fild10,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild00,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild01,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild02,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild03,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild04,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild05,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild06,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild07,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild08,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild09,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild10,0,0	monster	--ja--	1062,50,60000,30000
+prt_fild11,0,0	monster	--ja--	1062,50,60000,30000
+prt_maze01,0,0	monster	--ja--	1062,50,60000,30000
+prt_maze02,0,0	monster	--ja--	1062,50,60000,30000
+prt_maze03,0,0	monster	--ja--	1062,50,60000,30000
+prt_sewb1,0,0	monster	--ja--	1062,50,60000,30000
+prt_sewb2,0,0	monster	--ja--	1062,50,60000,30000
+prt_sewb3,0,0	monster	--ja--	1062,50,60000,30000
+prt_sewb4,0,0	monster	--ja--	1062,50,60000,30000
+pvp_n_8-1,0,0	monster	--ja--	1062,50,60000,30000
+pvp_n_8-2,0,0	monster	--ja--	1062,50,60000,30000
+pvp_n_8-3,0,0	monster	--ja--	1062,50,60000,30000
+pvp_n_8-4,0,0	monster	--ja--	1062,50,60000,30000
+pvp_n_8-5,0,0	monster	--ja--	1062,50,60000,30000
+treasure01,0,0	monster	--ja--	1062,50,60000,30000
+treasure02,0,0	monster	--ja--	1062,50,60000,30000
+xmas_dun01,0,0	monster	--ja--	1062,50,60000,30000
+xmas_dun02,0,0	monster	--ja--	1062,50,60000,30000
+xmas_fild01,0,0	monster	--ja--	1062,50,60000,30000
+beach_dun,0,0	monster	--ja--	1062,50,60000,30000
+beach_dun2,0,0	monster	--ja--	1062,50,60000,30000
+beach_dun3,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild01,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild02,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild03,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild04,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild06,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild07,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild08,0,0	monster	--ja--	1062,50,60000,30000
+cmd_fild09,0,0	monster	--ja--	1062,50,60000,30000
+tur_dun01,0,0	monster	--ja--	1062,50,60000,30000
+tur_dun02,0,0	monster	--ja--	1062,50,60000,30000
+tur_dun03,0,0	monster	--ja--	1062,50,60000,30000
+tur_dun04,0,0	monster	--ja--	1062,50,60000,30000
+tur_dun05,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun01,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun02,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun03,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun04,0,0	monster	--ja--	1062,50,60000,30000
+job_monk,0,0	monster	--ja--	1062,50,60000,30000
+mag_dun01,0,0	monster	--ja--	1062,50,60000,30000
+mag_dun02,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild01,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild02,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild03,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild04,0,0	monster	--ja--	1062,50,60000,30000
+ama_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ama_dun02,0,0	monster	--ja--	1062,50,60000,30000
+ama_dun03,0,0	monster	--ja--	1062,50,60000,30000
+ama_fild01,0,0	monster	--ja--	1062,50,60000,30000
+gon_dun01,0,0	monster	--ja--	1062,50,60000,30000
+gon_dun02,0,0	monster	--ja--	1062,50,60000,30000
+gon_dun03,0,0	monster	--ja--	1062,50,60000,30000
+gon_fild01,0,0	monster	--ja--	1062,50,60000,30000
+sec_in02,0,0	monster	--ja--	1062,50,60000,30000
+um_fild01,0,0	monster	--ja--	1062,50,60000,30000
+um_fild02,0,0	monster	--ja--	1062,50,60000,30000
+um_fild03,0,0	monster	--ja--	1062,50,60000,30000
+um_fild04,0,0	monster	--ja--	1062,50,60000,30000
+niflheim,0,0	monster	--ja--	1062,50,60000,30000
+nif_fild01,0,0	monster	--ja--	1062,50,60000,30000
+nif_fild02,0,0	monster	--ja--	1062,50,60000,30000
+yggdrasil01,0,0	monster	--ja--	1062,50,60000,30000
+lou_dun03,0,0	monster	--ja--	1062,50,60000,30000
+lou_dun02,0,0	monster	--ja--	1062,50,60000,30000
+lou_dun01,0,0	monster	--ja--	1062,50,60000,30000
+lou_fild01,0,0	monster	--ja--	1062,50,60000,30000
+jawaii,0,0	monster	--ja--	1062,50,60000,30000
+jawaii_in,0,0	monster	--ja--	1062,50,60000,30000
+gefenia01,0,0	monster	--ja--	1062,50,60000,30000
+gefenia02,0,0	monster	--ja--	1062,50,60000,30000
+gefenia03,0,0	monster	--ja--	1062,50,60000,30000
+gefenia04,0,0	monster	--ja--	1062,50,60000,30000
+ayo_fild01,0,0	monster	--ja--	1062,50,60000,30000
+ayo_fild02,0,0	monster	--ja--	1062,50,60000,30000
+ayo_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ayo_dun02,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild07,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild08,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild09,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild11,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild12,0,0	monster	--ja--	1062,50,60000,30000
+einbech,0,0	monster	--ja--	1062,50,60000,30000
+ein_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ein_dun02,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild06,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild07,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild08,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild09,0,0	monster	--ja--	1062,50,60000,30000
+que_sign02,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild03,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild04,0,0	monster	--ja--	1062,50,60000,30000
+lhz_fild02,0,0	monster	--ja--	1062,50,60000,30000
+lhz_fild03,0,0	monster	--ja--	1062,50,60000,30000
+lhz_fild01,0,0	monster	--ja--	1062,50,60000,30000
+lhz_in01,0,0	monster	--ja--	1062,50,60000,30000
+lhz_dun01,0,0	monster	--ja--	1062,50,60000,30000
+lhz_dun02,0,0	monster	--ja--	1062,50,60000,30000
+lhz_dun03,0,0	monster	--ja--	1062,50,60000,30000
+juperos_01,0,0	monster	--ja--	1062,50,60000,30000
+juperos_02,0,0	monster	--ja--	1062,50,60000,30000
+jupe_core,0,0	monster	--ja--	1062,50,60000,30000
+hu_fild05,0,0	monster	--ja--	1062,50,60000,30000
+hu_fild04,0,0	monster	--ja--	1062,50,60000,30000
+hu_fild01,0,0	monster	--ja--	1062,50,60000,30000
+yuno_fild06,0,0	monster	--ja--	1062,50,60000,30000
+abyss_01,0,0	monster	--ja--	1062,50,60000,30000
+abyss_02,0,0	monster	--ja--	1062,50,60000,30000
+abyss_03,0,0	monster	--ja--	1062,50,60000,30000
+tha_t01,0,0	monster	--ja--	1062,50,60000,30000
+tha_t02,0,0	monster	--ja--	1062,50,60000,30000
+tha_t03,0,0	monster	--ja--	1062,50,60000,30000
+tha_t04,0,0	monster	--ja--	1062,50,60000,30000
+tha_t07,0,0	monster	--ja--	1062,50,60000,30000
+tha_t05,0,0	monster	--ja--	1062,50,60000,30000
+tha_t06,0,0	monster	--ja--	1062,50,60000,30000
+tha_t08,0,0	monster	--ja--	1062,50,60000,30000
+tha_t09,0,0	monster	--ja--	1062,50,60000,30000
+tha_t10,0,0	monster	--ja--	1062,50,60000,30000
+tha_t11,0,0	monster	--ja--	1062,50,60000,30000
+tha_t12,0,0	monster	--ja--	1062,50,60000,30000
+odin_tem01,0,0	monster	--ja--	1062,50,60000,30000
+odin_tem02,0,0	monster	--ja--	1062,50,60000,30000
+odin_tem03,0,0	monster	--ja--	1062,50,60000,30000
+hu_fild02,0,0	monster	--ja--	1062,50,60000,30000
+hu_fild06,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild02,0,0	monster	--ja--	1062,50,60000,30000
+ein_fild05,0,0	monster	--ja--	1062,50,60000,30000
+kh_kiehl01,0,0	monster	--ja--	1062,50,60000,30000
+kh_dun02,0,0	monster	--ja--	1062,50,60000,30000
+kh_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild01,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild03,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild04,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild05,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild06,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild08,0,0	monster	--ja--	1062,50,60000,30000
+ra_fild12,0,0	monster	--ja--	1062,50,60000,30000
+ra_san01,0,0	monster	--ja--	1062,50,60000,30000
+ra_san02,0,0	monster	--ja--	1062,50,60000,30000
+ra_san03,0,0	monster	--ja--	1062,50,60000,30000
+ra_san04,0,0	monster	--ja--	1062,50,60000,30000
+ra_san05,0,0	monster	--ja--	1062,50,60000,30000
+ice_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ice_dun02,0,0	monster	--ja--	1062,50,60000,30000
+ice_dun03,0,0	monster	--ja--	1062,50,60000,30000
+thor_v01,0,0	monster	--ja--	1062,50,60000,30000
+thor_v02,0,0	monster	--ja--	1062,50,60000,30000
+thor_v03,0,0	monster	--ja--	1062,50,60000,30000
+ve_fild01,0,0	monster	--ja--	1062,50,60000,30000
+ve_fild02,0,0	monster	--ja--	1062,50,60000,30000
+ve_fild03,0,0	monster	--ja--	1062,50,60000,30000
+ve_fild04,0,0	monster	--ja--	1062,50,60000,30000
+ve_fild07,0,0	monster	--ja--	1062,50,60000,30000
+nameless_n,0,0	monster	--ja--	1062,50,60000,30000
+abbey01,0,0	monster	--ja--	1062,50,60000,30000
+abbey02,0,0	monster	--ja--	1062,50,60000,30000
+abbey03,0,0	monster	--ja--	1062,50,60000,30000
+mosk_fild02,0,0	monster	--ja--	1062,50,60000,30000
+mosk_dun01,0,0	monster	--ja--	1062,50,60000,30000
+mosk_dun02,0,0	monster	--ja--	1062,50,60000,30000
+mosk_dun03,0,0	monster	--ja--	1062,50,60000,30000
+mosk_que,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild20,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild21,0,0	monster	--ja--	1062,50,60000,30000
+moc_fild22,0,0	monster	--ja--	1062,50,60000,30000
+que_qsch01,0,0	monster	--ja--	1062,50,60000,30000
+que_qsch02,0,0	monster	--ja--	1062,50,60000,30000
+que_qsch03,0,0	monster	--ja--	1062,50,60000,30000
+que_qsch04,0,0	monster	--ja--	1062,50,60000,30000
+que_qsch05,0,0	monster	--ja--	1062,50,60000,30000
+que_qaru01,0,0	monster	--ja--	1062,50,60000,30000
+que_qaru02,0,0	monster	--ja--	1062,50,60000,30000
+que_qaru03,0,0	monster	--ja--	1062,50,60000,30000
+que_qaru04,0,0	monster	--ja--	1062,50,60000,30000
+que_qaru05,0,0	monster	--ja--	1062,50,60000,30000
+man_fild01,0,0	monster	--ja--	1062,50,60000,30000
+man_fild03,0,0	monster	--ja--	1062,50,60000,30000
+spl_fild02,0,0	monster	--ja--	1062,50,60000,30000
+spl_fild03,0,0	monster	--ja--	1062,50,60000,30000
+schg_dun01,0,0	monster	--ja--	1062,50,60000,30000
+arug_dun01,0,0	monster	--ja--	1062,50,60000,30000
+nyd_dun01,0,0	monster	--ja--	1062,50,60000,30000
+man_fild02,0,0	monster	--ja--	1062,50,60000,30000
+spl_fild01,0,0	monster	--ja--	1062,50,60000,30000
+jupe_core2,0,0	monster	--ja--	1062,50,60000,30000
+brasilis,0,0	monster	--ja--	1062,50,60000,30000
+bra_fild01,0,0	monster	--ja--	1062,50,60000,30000
+bra_dun01,0,0	monster	--ja--	1062,50,60000,30000
+bra_dun02,0,0	monster	--ja--	1062,50,60000,30000
+dic_fild01,0,0	monster	--ja--	1062,50,60000,30000
+dic_fild02,0,0	monster	--ja--	1062,50,60000,30000
+dic_dun01,0,0	monster	--ja--	1062,50,60000,30000
+dic_dun02,0,0	monster	--ja--	1062,50,60000,30000
+job3_gen01,0,0	monster	--ja--	1062,50,60000,30000
+bif_fild01,0,0	monster	--ja--	1062,50,60000,30000
+bif_fild02,0,0	monster	--ja--	1062,50,60000,30000
+dew_fild01,0,0	monster	--ja--	1062,50,60000,30000
+dew_dun01,0,0	monster	--ja--	1062,50,60000,30000
+dew_dun02,0,0	monster	--ja--	1062,50,60000,30000
+mal_dun01,0,0	monster	--ja--	1062,50,60000,30000
+iz_dun05,0,0	monster	--ja--	1062,50,60000,30000
+dic_dun03,0,0	monster	--ja--	1062,50,60000,30000
+lhz_dun04,0,0	monster	--ja--	1062,50,60000,30000
+gld2_ald,0,0	monster	--ja--	1062,50,60000,30000
+gld2_gef,0,0	monster	--ja--	1062,50,60000,30000
+gld2_pay,0,0	monster	--ja--	1062,50,60000,30000
+gld2_prt,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun01_2,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun02_2,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun03_2,0,0	monster	--ja--	1062,50,60000,30000
+gld_dun04_2,0,0	monster	--ja--	1062,50,60000,30000
+ma_dun01,0,0	monster	--ja--	1062,50,60000,30000
+ma_fild01,0,0	monster	--ja--	1062,50,60000,30000
+ma_fild02,0,0	monster	--ja--	1062,50,60000,30000
+ecl_fild01,0,0	monster	--ja--	1062,50,60000,30000
+ecl_tdun01,0,0	monster	--ja--	1062,50,60000,30000
+ecl_tdun02,0,0	monster	--ja--	1062,50,60000,30000
+ecl_tdun03,0,0	monster	--ja--	1062,50,60000,30000
+moc_prydn1,0,0	monster	--ja--	1062,50,60000,30000
+moc_prydn2,0,0	monster	--ja--	1062,50,60000,30000
+iz_ac01,0,0	monster	--ja--	1062,50,60000,30000
+treasure_n1,0,0	monster	--ja--	1062,50,60000,30000
+treasure_n2,0,0	monster	--ja--	1062,50,60000,30000
+iz_ac01_a,0,0	monster	--ja--	1062,50,60000,30000
+iz_ac01_b,0,0	monster	--ja--	1062,50,60000,30000
+iz_ac01_c,0,0	monster	--ja--	1062,50,60000,30000
+iz_ac01_d,0,0	monster	--ja--	1062,50,60000,30000
+teg_dun01,0,0	monster	--ja--	1062,50,60000,30000
+teg_dun02,0,0	monster	--ja--	1062,50,60000,30000
+gl_chyard_,0,0	monster	--ja--	1062,50,60000,30000
+gl_cas02_,0,0	monster	--ja--	1062,50,60000,30000
+c_tower2_,0,0	monster	--ja--	1062,50,60000,30000
+c_tower3_,0,0	monster	--ja--	1062,50,60000,30000
+ver_eju,0,0	monster	--ja--	1062,50,60000,30000
+ver_tunn,0,0	monster	--ja--	1062,50,60000,30000
+verus03,0,0	monster	--ja--	1062,50,60000,30000
+lhz_dun_n,0,0	monster	--ja--	1062,50,60000,30000
+un_bunker,0,0	monster	--ja--	1062,50,60000,30000
+verus01,0,0	monster	--ja--	1062,50,60000,30000
+verus02,0,0	monster	--ja--	1062,50,60000,30000
+prt_cas,0,0	monster	--ja--	1062,50,60000,30000
+prt_prison,0,0	monster	--ja--	1062,50,60000,30000
+prt_q,0,0	monster	--ja--	1062,50,60000,30000
+int_land,0,0	monster	--ja--	1062,50,60000,30000
+int_land01,0,0	monster	--ja--	1062,50,60000,30000
+int_land02,0,0	monster	--ja--	1062,50,60000,30000
+int_land03,0,0	monster	--ja--	1062,50,60000,30000
+int_land04,0,0	monster	--ja--	1062,50,60000,30000
+lasa_fild01,0,0	monster	--ja--	1062,50,60000,30000
+lasa_fild02,0,0	monster	--ja--	1062,50,60000,30000
+harboro2,0,0	monster	--ja--	1062,50,60000,30000
+rockmi1,0,0	monster	--ja--	1062,50,60000,30000
+rockmi2,0,0	monster	--ja--	1062,50,60000,30000
+rockrdg1,0,0	monster	--ja--	1062,50,60000,30000
+rockrdg2,0,0	monster	--ja--	1062,50,60000,30000
+pay_d03_i,0,0	monster	--ja--	1062,50,60000,30000
+vis_h01,0,0	monster	--ja--	1062,50,60000,30000
+sp_os,0,0	monster	--ja--	1062,50,60000,30000
+sp_rudus,0,0	monster	--ja--	1062,50,60000,30000
+sp_rudus2,0,0	monster	--ja--	1062,50,60000,30000
+sp_rudus3,0,0	monster	--ja--	1062,50,60000,30000
+ba_2whs01,0,0	monster	--ja--	1062,50,60000,30000
+ba_2whs02,0,0	monster	--ja--	1062,50,60000,30000
+ba_bath,0,0	monster	--ja--	1062,50,60000,30000
+ba_lib,0,0	monster	--ja--	1062,50,60000,30000
+ba_maison,0,0	monster	--ja--	1062,50,60000,30000
+ba_pw01,0,0	monster	--ja--	1062,50,60000,30000
+ba_pw02,0,0	monster	--ja--	1062,50,60000,30000
+ba_pw03,0,0	monster	--ja--	1062,50,60000,30000
+ba_lost,0,0	monster	--ja--	1062,50,60000,30000
+prt_mz03_i,0,0	monster	--ja--	1062,50,60000,30000
+tra_fild,0,0	monster	--ja--	1062,50,60000,30000
+force_map1,0,0	monster	--ja--	1062,50,60000,30000
+force_map2,0,0	monster	--ja--	1062,50,60000,30000
+force_map3,0,0	monster	--ja--	1062,50,60000,30000

@@ -52,7 +52,7 @@ import sys
 
 from gat import Gat
 from grf import Grf
-from rsw import Modelo, Rsw
+from rsw import Bruto, Modelo, Rsw
 
 
 GRF_BRO_PADRAO = (u'C:\\Program Files (x86)\\Gravity Interactive, Inc'
@@ -63,13 +63,40 @@ GRF_BRO_PADRAO = (u'C:\\Program Files (x86)\\Gravity Interactive, Inc'
 # duas e nenhuma terceira.
 TENDA_BAZAR = u'\ub77c\ud5ec\\\uc0c1\uc810\ucc9c\ub9c902.rsm'   # 라헬\상점천막02
 
-# A receita de Prontera esta VAZIA de proposito, e a linha comentada abaixo e
-# um registro, nao um rascunho: a tenda foi plantada em 2026-08-04 e **tirada
-# no mesmo dia**, por decisao do dono do projeto -- nao ficou boa na praca. O
-# override foi apagado de `cliente\data\prontera.rsw`, o que devolve o mapa do
-# GRF.
+# A arvore de Natal do centro de Lutie (xmas 147.6,144.3). Sao QUATRO pecas na
+# mesma celula, empilhadas na altura: tres andares de pinheiro nevado
+# (눈덮힌트리1..3, a -16, -58 e -90) mais o fio de luzes (트리줄, a -26).
+# Copiar so um andar daria um toco. Os outros 13 트리줄 de Lutie enfeitam
+# arvores pequenas longe daqui - o raio de 2 celulas pega so o desta.
+_XMAS = u'크리스마스마을\\xmas_'
+ARVORE_DE_NATAL = [_XMAS + u'눈덮힌트리1.rsm',
+                   _XMAS + u'눈덮힌트리2.rsm',
+                   _XMAS + u'눈덮힌트리3.rsm',
+                   _XMAS + u'트리줄.rsm']
+# Os brilhos que piscam em volta dela: efeito 165, treze objetos num raio de
+# ~6 celulas. Sem eles a arvore fica apagada.
+BRILHO_DA_ARVORE = 165
+
+# A fonte da praca de Prontera (156,204, escala 2,28) e os tres jatos d'agua
+# dela - efeito 974, tres objetos a menos de 3 celulas do centro. Tirar a
+# fonte e deixar os jatos deixaria agua espirrando do nada em volta da arvore.
+FONTE_DE_PRONTERA = u'프론테라\\분수대.rsm'
+JATO_DA_FONTE = 974
+
+# A tenda do bazar foi plantada em 2026-08-04 e **tirada no mesmo dia**, por
+# decisao do dono do projeto -- nao ficou boa na praca. A linha comentada
+# abaixo e um registro, nao um rascunho. Descomentar replanta a tenda.
 #
-# Descomentar replanta a tenda. Nao e um TODO.
+# A ARVORE DE NATAL entrou em 2026-12-23, com o Evento de Natal: "se der pra
+# trocar o centro de prontera por uma arvore de natal tambem fica legal". Ela
+# TROCA a fonte, e nao senta ao lado: o bloco de colisao da fonte no .gat
+# (146..165 x 194..213, 20x20 celulas) continua la, porque este script nao
+# toca o .gat, e a arvore (11x11 em Lutie) cabe dentro dele. Ninguem
+# atravessa a arvore; quem chega perto bate na borda invisivel onde era a
+# beira da fonte.
+#
+# TIRAR A ARVORE NO FIM DO NATAL e apagar `cliente\data\prontera.rsw` -- e,
+# para os jogadores, mandar um patch que o apague. A fonte nunca saiu do GRF.
 RECEITA = {
     'prontera': [
         # {
@@ -78,6 +105,23 @@ RECEITA = {
         #     'origem': ('moc_ruins', 112, 127, TENDA_BAZAR, 4),
         #     'destino': (168, 199),
         # },
+        {
+            'o_que': u'árvore de Natal de Lutie, no lugar da fonte',
+            'etiqueta': 'natal',
+            'origem': ('xmas', 148, 144, ARVORE_DE_NATAL, 2),
+            'efeitos': (BRILHO_DA_ARVORE, 7),
+            # Meia celula a menos nos dois eixos: o bloco da fonte tem 20x20,
+            # vao PAR, e o centro dele (156,0 ; 204,0) cai na fronteira entre
+            # celulas - inteiro nenhum o acerta (ferramentas/LEIAME.md).
+            'destino': (155.5, 203.5),
+            # (modelo .rsm ou id de efeito, celula x, celula y, raio, quantos)
+            # O `quantos` e trava: se o mapa mudar e a busca achar outra
+            # coisa, o script aborta em vez de apagar a peca errada.
+            'remover': [
+                (FONTE_DE_PRONTERA, 156, 204, 2, 1),
+                (JATO_DA_FONTE, 156, 204, 4, 3),
+            ],
+        },
     ],
 }
 
@@ -107,10 +151,16 @@ def le_mapa(grf, mapa):
 
 
 def recorta(r, g, cx, cy, alvo, raio):
-    u"""As instâncias de `alvo` dentro de `raio` células de (cx, cy)."""
+    u"""As instâncias de `alvo` dentro de `raio` células de (cx, cy).
+
+    `alvo` é um nome de .rsm ou uma lista deles -- a árvore de Natal são
+    quatro peças diferentes na mesma célula.
+    """
+    nomes = [alvo] if isinstance(alvo, basestring) else list(alvo)
+    nomes = set(cp949(n).lower() for n in nomes)
     achados = []
     for m in r.modelos:
-        if m.rsm != cp949(alvo).lower():
+        if m.rsm not in nomes:
             continue
         mx, my = celula(g, m)
         if abs(mx - cx) <= raio and abs(my - cy) <= raio:
@@ -118,7 +168,54 @@ def recorta(r, g, cx, cy, alvo, raio):
     return achados
 
 
-def planta(destino_rsw, destino_gat, grupo, org_gat, cx, cy, etiqueta):
+# Efeito de mapa (objeto tipo 4 do .rsw): nome[80], pos[3f] em 80, id em 92.
+# O rsw.py guarda luz, som e efeito como bytes crus (`Bruto`); estas duas
+# funcoes leem e reescrevem so o que a copia precisa.
+def efeito_id(obj):
+    return struct.unpack_from('<i', obj.dados, 92)[0]
+
+
+def efeito_pos(obj):
+    return list(struct.unpack_from('<3f', obj.dados, 80))
+
+
+def efeitos_perto(r, g, cx, cy, eid, raio):
+    u"""Os efeitos de id `eid` a até `raio` células de (cx, cy)."""
+    achados = []
+    for o in r.objetos:
+        if getattr(o, 'tipo', None) != 4 or efeito_id(o) != eid:
+            continue
+        p = efeito_pos(o)
+        ex = p[0] / 5.0 + g.largura / 2.0
+        ey = p[2] / 5.0 + g.altura / 2.0
+        if abs(ex - cx) <= raio and abs(ey - cy) <= raio:
+            achados.append((o, ex, ey))
+    return achados
+
+
+def remove(r, g, alvo, cx, cy, raio, quantos):
+    u"""Tira do mapa o modelo (.rsm) ou o efeito (id) pedido.
+
+    `quantos` é trava: achar outro número de peças quer dizer que o mapa não
+    é o que a receita supôs, e apagar às cegas tiraria peça errada.
+    Devolve a mensagem de erro, ou None.
+    """
+    if isinstance(alvo, basestring):
+        achados = [m for m, _, _ in recorta(r, g, cx, cy, alvo, raio)]
+        nome = alvo
+    else:
+        achados = [o for o, _, _ in efeitos_perto(r, g, cx, cy, alvo, raio)]
+        nome = u'efeito %d' % alvo
+    if len(achados) != quantos:
+        return (u'esperava %d de %s em %d,%d (raio %d), achei %d'
+                % (quantos, nome, cx, cy, raio, len(achados)))
+    fora = set(id(o) for o in achados)
+    r.objetos[:] = [o for o in r.objetos if id(o) not in fora]
+    return None
+
+
+def planta(destino_rsw, destino_gat, grupo, org_gat, cx, cy, etiqueta,
+           efeitos=()):
     u"""Copia `grupo` para (cx, cy) do mapa de destino, preservando a forma.
 
     O grupo é reposicionado pelo seu **centro**: cada peça guarda o afastamento
@@ -132,7 +229,7 @@ def planta(destino_rsw, destino_gat, grupo, org_gat, cx, cy, etiqueta):
     ccy = sum(cys) / float(len(cys))
 
     wx, wz = mundo(destino_gat, cx, cy)
-    chao_destino = destino_gat.altura_media(cx, cy)
+    chao_destino = destino_gat.altura_media(int(cx), int(cy))
 
     relatorio = []
     for i, (m, mx, my) in enumerate(grupo):
@@ -152,6 +249,22 @@ def planta(destino_rsw, destino_gat, grupo, org_gat, cx, cy, etiqueta):
                             novo.pos[2] / 5.0 + destino_gat.altura / 2.0,
                             novo.pos[1], chao_destino, dy,
                             novo.escala[0], novo.escala[1], novo.escala[2]))
+
+    # Os efeitos vao junto com o grupo, pelo MESMO centro e pela mesma regra de
+    # altura: o que se copia e o afastamento do chao da celula de origem.
+    for j, (o, ex, ey) in enumerate(efeitos):
+        p = efeito_pos(o)
+        chao_origem = org_gat.altura_media(int(round(ex)), int(round(ey)))
+        pos = (wx + (ex - ccx) * 5.0,
+               chao_destino + (p[1] - chao_origem),
+               wz + (ey - ccy) * 5.0)
+        nome = ('guerra_%s_ef%02d' % (etiqueta, j)).ljust(80, '\x00')
+        dados = nome + o.dados[80:]
+        dados = dados[:80] + struct.pack('<3f', *pos) + dados[92:]
+        destino_rsw.objetos.append(Bruto(4, dados, 0, len(dados)))
+    if efeitos:
+        relatorio.append(u'    + %d efeito(s) %d em volta'
+                         % (len(efeitos), efeito_id(efeitos[0][0])))
     return relatorio
 
 
@@ -185,10 +298,12 @@ def main():
         # Todo .rsm citado tem de existir no NOSSO GRF -- caminho errado nao da
         # erro em parser nenhum, so aparece no cliente, um dialogo por modelo,
         # e trava quem tiver personagem salvo no mapa.
-        chave = cp949(u'data\\model\\' + alvo).lower()
-        if chave not in nosso.entries:
-            print 'ABORTADO: %s nao existe no nosso GRF' % alvo.encode('utf-8')
-            return 2
+        nomes = [alvo] if isinstance(alvo, basestring) else list(alvo)
+        for nome in nomes:
+            chave = cp949(u'data\\model\\' + nome).lower()
+            if chave not in nosso.entries:
+                print 'ABORTADO: %s nao existe no nosso GRF' % nome.encode('utf-8')
+                return 2
 
         if org_mapa not in cache:
             cache[org_mapa] = le_mapa(outro, org_mapa)
@@ -196,16 +311,38 @@ def main():
 
         grupo = recorta(org_rsw, org_gat, ocx, ocy, alvo, raio)
         if not grupo:
-            print ('ABORTADO: nada em %s %d,%d (raio %d) com o nome %s'
-                   % (org_mapa, ocx, ocy, raio, alvo.encode('utf-8')))
+            print ('ABORTADO: nada em %s %d,%d (raio %d) com o(s) nome(s) %s'
+                   % (org_mapa, ocx, ocy, raio,
+                      u', '.join(nomes).encode('utf-8')))
             return 2
 
+        efeitos = []
+        if 'efeitos' in item:
+            eid, eraio = item['efeitos']
+            efeitos = efeitos_perto(org_rsw, org_gat, ocx, ocy, eid, eraio)
+            if not efeitos:
+                print ('ABORTADO: nenhum efeito %d em %s %d,%d (raio %d)'
+                       % (eid, org_mapa, ocx, ocy, eraio))
+                return 2
+
+        # Remover ANTES de plantar: a busca e por nome e raio, e a peca
+        # plantada podia cair no raio de uma remocao com o mesmo nome.
+        for ralvo, rx, ry, rraio, rquantos in item.get('remover', []):
+            erro = remove(destino_rsw, destino_gat, ralvo, rx, ry, rraio,
+                          rquantos)
+            if erro:
+                print 'ABORTADO: %s' % erro.encode('utf-8')
+                return 2
+            linhas.append(u'  removido: %d x %s em %d,%d'
+                          % (rquantos, ralvo if isinstance(ralvo, basestring)
+                             else u'efeito %d' % ralvo, rx, ry))
+
         etiqueta = item.get('etiqueta', 'adereco')
-        linhas.append(u'  %s: %d peça(s) de %s %d,%d -> %s %d,%d'
+        linhas.append(u'  %s: %d peça(s) de %s %d,%d -> %s %g,%g'
                       % (item['o_que'], len(grupo), org_mapa, ocx, ocy,
                          mapa, dcx, dcy))
         linhas += planta(destino_rsw, destino_gat, grupo, org_gat,
-                         dcx, dcy, etiqueta)
+                         dcx, dcy, etiqueta, efeitos)
 
     # O `verificar()` do rsw.py compara contra os bytes de ENTRADA, entao so
     # vale antes de mexer -- o `le_mapa` ja o rodou. Depois de mexer, a prova

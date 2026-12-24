@@ -1,0 +1,77 @@
+###########################################################################
+# Guerra do Emperium - razao de drop por item e por monstro
+###########################################################################
+#
+# Entra pelo rodape de db/mob_item_ratio.yml, antes do db/import/.
+#
+###### Para que serve ########################################################
+#
+# E o UNICO jeito de TIRAR um drop do vendor sem editar o db/re/mob_db.yml.
+# O nosso db/guerra/mob_db_guerra.yml so consegue ACRESCENTAR: Drops sem
+# `Index` vira entrada nova no fim da lista, e `Rate: 0` e recusado pelo
+# leitor de YAML ("needs to be at least 1", src/common/database.cpp,
+# asUInt16Rate).
+#
+# Aqui o `Ratio` SUBSTITUI a taxa do servidor (o `item_rate_*` de
+# conf/guerra/battle_guerra.txt) para aquele item, e so nos monstros da
+# `List`. Com `Ratio: 0` o `mob_db.loadingFinished` apaga o drop da lista do
+# monstro ("remove the item if the rate of item_dropratio_adjust is 0",
+# src/map/mob.cpp) - ele nem chega a ser sorteado, nem roubado.
+#
+###### Cuidado: a chave e o ITEM, nao o monstro ###############################
+#
+# Um item tem UMA entrada aqui, com UM Ratio. Se um dia outro monstro
+# precisar de razao diferente para Candy, nao da para escrever uma segunda
+# entrada de Candy com outro numero - a segunda mescla na primeira e o Ratio
+# vale para a lista inteira. Item sem monstro em `List` vale para TODOS os
+# monstros do servidor.
+#
+###### O que esta aqui hoje ##################################################
+#
+# Os oito drops do vendor do Poring Noel (1062, PORING_), com razao 0 - o
+# pedido do Evento de Natal (2026-12-23) foi "eles dropam so um item". O
+# item que sobra, a Meia Furada, entra por db/guerra/mob_db_guerra.yml; os
+# dois arquivos sao uma peca so. Nenhum dos oito cai de outro monstro
+# afetado por isto - a `List` restringe ao 1062.
+#
+# Recarregar: @reloadmobdb.
+#
+###########################################################################
+
+Header:
+  Type: MOB_ITEM_RATIO_DB
+  Version: 1
+
+Body:
+  - Item: Candy
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Candy_Striper
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Buche_De_Noel
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Event_Cake
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Sour_Cream_Pancake
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Vivid_Notation
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: Fire_Cracker_Xmas
+    Ratio: 0
+    List:
+      PORING_: true
+  - Item: "Santa's_Hat"
+    Ratio: 0
+    List:
+      PORING_: true

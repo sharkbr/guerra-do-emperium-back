@@ -164,6 +164,57 @@ dispara); ver `HISTORICO.md`, "A Roleta do Cassino".
 
 ---
 
+## 0e. Evento de Natal — falta ver no jogo, o patch, e o destino da moeda (2026-12-23)
+
+Montado e carregado no servidor local sem erro no log; **não foi visto em
+jogo**. O que foi feito está no `HISTORICO.md`, "Evento de Natal".
+
+**1. Ver no jogo (DEV), nesta ordem:**
+
+- **a neve** em qualquer mapa — Prontera, um campo, uma caverna;
+- **o Poring Noel** num campo (ex.: `prt_fild08`): o nome tem de sair
+  "Poring Noel", e não "Santa Poring" — se sair em inglês, o `--ja--` não
+  achou o `JapaneseName` do `db/guerra/mob_db_guerra.yml`;
+- **o drop:** só Meia Furada, perto de 1 em cada 5. Se cair bala, bolo ou o
+  Gorro de Natal, o `db/guerra/mob_item_ratio.yml` não foi lido — conferir o
+  `- Path:` no rodapé de `db/mob_item_ratio.yml`. **Testar numa conta que
+  NÃO seja GM de grupo 99+ não importa aqui** (drop não é trava de item), mas
+  `@autoloot` ajuda;
+- **o Papai Noel** em `prontera 155,182`: as duas trocas (todas / quantas) e
+  a moeda chegando **com nome** — o cliente de DEV já tem a entrada;
+- **a árvore** no lugar da fonte. É a peça mais arriscada: foi copiada de
+  Lutie pelo `planta_adereco.py` e conferida só offline (contagem de objetos,
+  quadtree). Olhar se ela assenta no chão (a base afunda 1,9 de propósito,
+  como em Lutie), se os 12 brilhos ficam em volta dela e se não sobrou jato
+  d'água da fonte. **Desfazer é apagar `cliente\data\prontera.rsw`.**
+
+**2. O patch.** Depois do ok em jogo, e não antes (`RECEITAS.md` §11). O
+ensaio já deu o número 0037 com os dois arquivos:
+
+```
+python ferramentas/monta_patch.py --nome "Evento de Natal" \
+    --nota "Arvore de Natal na praca de Prontera" --nota "Moeda de Natal" \
+    SystemEN/LuaFiles514/itemInfo.lua data/prontera.rsw
+```
+
+e o `publica_patch.sh`. Mais o **deploy** do servidor (do Mac): NPC, os dois
+`db/guerra/` e o enxerto no `db/mob_item_ratio.yml` — `@reloadmobdb` +
+`@reloadscript` em produção bastam, sem reiniciar. **Sem o patch a moeda
+chega SEM NOME** para quem joga (CLAUDE.md §4.18).
+
+**3. Onde a Moeda de Natal é gasta — decisão do dono.** Hoje o Papai Noel a
+entrega e nada a aceita. O caminho natural é uma loja de troca (`barter`, não
+`itemshop` — CLAUDE.md §4.10) no próprio Papai Noel ou ao lado dele, com os
+visuais de Natal que o cliente já tem em português (Gorro de Natal, Tiara de
+Papai Noel, Bigode de Papai Noel, Asas de Natal, Guardiã do Natal…).
+
+**4. O fim do Natal.** Desligar é comentar as duas linhas do Natal no
+`scripts_guerra.conf`. A árvore sai por **patch** que apague o
+`data/prontera.rsw` (`--apagar`), e o `prontera.rsw` do cliente de DEV sai à
+mão. A Moeda de Natal fica com quem tem.
+
+---
+
 ## 1. Falta ver no jogo
 
 Tudo abaixo está **escrito, registrado no `scripts_guerra.conf` e conferido

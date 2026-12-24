@@ -19730,3 +19730,50 @@ rolo do quadro 7 (a roleta parada em vitória), e existe o efeito
 `TamingSuccess.str` (número 167 do cliente), mas nenhuma chamada a ele
 apareceu no exe. Sem um print para decidir, o dono preferiu deixar assim. O
 exe saiu no **patch 0036**, idêntico ao do 0029 a menos do desvio.
+
+## Evento de Natal: Papai Noel, Poring Noel, neve e a árvore na praça (2026-12-23)
+
+Pedido do dono: *"o NPC do papai noel no meio de prontera 155 182, que troca
+algum item que os poring noel dropam [...] poring noel em todo mapa que
+tenha monstro. 50 por mapa [...] todos os mapas estão nevando [...] se der
+pra trocar o centro de prontera por uma árvore de natal também fica legal"*.
+
+**O item que o Poring Noel deixa cair é a Meia Furada (7034).** O pedido
+perguntava se havia item que só cai de bicho de Natal; de tudo que os
+quatorze monstros natalinos do vendor deixam cair, ela é a única que é
+`Etc`, só cai de bicho de Natal (Antonio e Antonio natalino, que não nascem
+aqui) e não é ingrediente de NPC carregado — e era a moeda do evento de
+Natal original do rAthena (`npc/events/xmas.txt`, desligado). A Bengala Doce
+cai de dezessete monstros, inclusive o Cookie comum.
+
+**A moeda é nova, a Moeda de Natal (30991), e não a Moeda Nova (30998).** A
+frase do pedido ("por uma moeda nova") cabe nas duas leituras; a 30998 é a
+moeda do reino, e 19.400 porings a 20% pagando nela inundariam as Máquinas.
+Nem o bRO nem o vendor têm moeda de Natal que sirva (a 1001903 do vendor é
+de um evento de Aldebaran e a descrição manda o jogador para NPCs que não
+existem aqui). Arte emprestada do Floco de Neve (7088).
+
+O que entrou:
+
+- `npc/guerra/natal.txt` — o Papai Noel (4_M_SANTA), um por um, todas as
+  meias ou quantas o jogador digitar, com `checkweight` de espaço para a
+  troca parcial (a moeda é `NoDrop` e sumiria no chão).
+- `npc/guerra/natal_mapas.txt`, gerado por `ferramentas/monta_natal.py`:
+  `mapflag snow` nos 1261 mapas carregados e 50 Poring Noel nos 388 mapas
+  com spawn de monstro. O gerador lê a árvore de NPC e o `maps_athena.conf`
+  como o map-server lê.
+- `db/guerra/mob_db_guerra.yml` — o 1062 com `JapaneseName: Poring Noel` e
+  a Meia a `Rate: 40` (20% com a taxa de Etc de 50x).
+- `db/guerra/mob_item_ratio.yml` — **enxerto novo** no rodapé de
+  `db/mob_item_ratio.yml`. É o que tira os oito drops do vendor: o `mob_db`
+  só acrescenta drop (armadilha nova, `ARMADILHAS-RATHENA.md`).
+- A Moeda de Natal em `db/guerra/item_db.yml` e no `itemInfo.lua`
+  (`instala_item.py`, `luac -p` ok).
+- `cliente\data\prontera.rsw` — a árvore de Lutie (quatro peças empilhadas
+  e doze brilhos) no lugar da fonte, que saiu com os três jatos d'água. O
+  `planta_adereco.py` aprendeu a remover peça e a copiar efeito. A árvore
+  cabe dentro do bloco de colisão da fonte, que continua no `.gat`.
+
+Conferido: o map-server local subiu sem erro de nenhuma das peças; o patch
+foi só ensaiado (seria o 0037). **Não foi visto em jogo** —
+`PENDENCIAS.md` §0e.

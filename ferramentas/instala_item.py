@@ -287,6 +287,34 @@ ITENS = [
             u'^0000CCPeso:^000000 1',
         ],
     },
+    # A MOEDA DE NATAL (30991), 2026-12-23. A moeda do Evento de Natal: o
+    # Papai Noel de Prontera (npc/guerra/natal.txt) a troca pela Meia Furada
+    # que o Poring Noel deixa cair. Ver db/guerra/item_db.yml, entrada 30991,
+    # para o porque de ser moeda nova e nao a Moeda Nova.
+    #
+    # A arte e a do Floco de Neve (7088): o cristal de gelo que o kRO ja usa
+    # na moeda de evento de inverno dele (1001903). Trocar o desenho e trocar
+    # este numero e rodar o script de novo.
+    #
+    # A ultima linha da descricao fala do destino da moeda, que ainda nao
+    # existe (PENDENCIAS.md). Quando a loja nascer, o texto muda aqui - e so
+    # chega ao jogador por patch.
+    {
+        'id': 30991,
+        'nome': u'Moeda de Natal',
+        'arte_de': 7088,                    # o Floco de Neve
+        'descricao': [
+            u'Um floco de neve que não derrete, cunhado pelo Papai Noel para quem ajudou a recuperar as meias roubadas do Natal.',
+            u'_______________________',
+            u'- O Papai Noel da praça de Prontera troca cada Meia Furada por uma Moeda de Natal.',
+            u'- As Meias Furadas caem dos Poring Noel, que aparecem em todos os mapas com monstros durante o Natal.',
+            u'_______________________',
+            u'^FF0000Não tente vender em NPCs comuns!^000000',
+            u'_______________________',
+            u'^0000CCTipo:^000000 Etc',
+            u'^0000CCPeso:^000000 0',
+        ],
+    },
     # O CHAPEU DO EDEN (19272), 2026-08-18. Nao e item nosso: o rAthena o tem
     # inteiro (Garden_Of_Eden, View 1653, Head_Top, 1 cova). O que faltava era
     # o NOME - o itemInfo.lua deste cliente traz o 19272 com o nome COREANO, e

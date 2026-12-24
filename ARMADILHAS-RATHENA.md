@@ -61,6 +61,25 @@ nova se escreve nas duas pontas:** o caso aqui, o gatilho na §5.
   override pela metade. Quem multiplicar taxa daquele arquivo põe o `min()` no
   gerador.
 
+- **`Drops:` num override de `mob_db` só ACRESCENTA — os drops do vendor
+  continuam todos, e `Rate: 0` é recusado.** O `MobDatabase::parseDropNode`
+  (`src/map/mob.cpp`) só sobrescreve uma entrada quando ela traz `Index`; sem
+  `Index`, cada item do nosso `Drops:` vira entrada **nova** no fim da lista
+  (até `MAX_MOB_DROP`). Então um override que "troca" os drops de um monstro
+  por um item só entrega o item novo **mais** todos os antigos, e nada no log
+  avisa. A saída que parece óbvia — redeclarar cada `Index` com `Rate: 0` —
+  não passa: o `asUInt16Rate` (`src/common/database.cpp:321`) diz *"needs to
+  be at least 1"* e devolve `false`, e o registro do monstro inteiro cai.
+  Redeclarar com o item novo em todo `Index` daria N sorteios do mesmo item.
+  **O jeito é o `db/mob_item_ratio.yml`**, e é por isso que ele ganhou
+  enxerto em 2026-12-23: `Ratio: 0` com o monstro na `List` faz o
+  `mob_db.loadingFinished` apagar o drop (*"remove the item if the rate of
+  item_dropratio_adjust is 0"*), antes de qualquer sorteio ou roubo. Ele roda
+  depois do `mob_db` no `mob_load`, por isso funciona. Cuidado com a chave,
+  que é o **item**: uma entrada por item, um `Ratio` para todos os monstros da
+  `List` — e item sem `List` vale para o servidor inteiro. Caso vivo: o
+  Poring Noel do Evento de Natal, que tinha oito drops e devia ter um.
+
 - **Em `TimeLimit` de quest, o `+` é o que decide o significado.** `+3h` é
   intervalo (três horas a partir de agora); `6h`, sem o sinal, é **hora
   exata** — o `quest_time()` (`quest.cpp:554`) devolve o próximo 06:00, hoje
