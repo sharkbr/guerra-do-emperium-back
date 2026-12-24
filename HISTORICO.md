@@ -19777,3 +19777,7 @@ O que entrou:
 Conferido: o map-server local subiu sem erro de nenhuma das peças; o patch
 foi só ensaiado (seria o 0037). **Não foi visto em jogo** —
 `PENDENCIAS.md` §0e.
+
+**Mesmo dia:** o dono mandou subir para produção sem o teste em DEV. O
+**patch 0037** ("Evento de Natal", itemInfo.lua + prontera.rsw, 2,5 MB) foi
+montado e publicado do Windows; o deploy do servidor ficou para o Mac.

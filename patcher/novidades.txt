@@ -154,3 +154,7 @@
 
 [0036] 2026-09-26  A roleta dos caca-niqueis do Cassino
 - Caca-niqueis no Cassino de Comodo (Casa Rosa, salao leste): 10 Moedas Novas por giro, ganhou leva 20
+
+[0037] 2026-12-23  Evento de Natal
+- Arvore de Natal na praca de Prontera
+- Moeda de Natal

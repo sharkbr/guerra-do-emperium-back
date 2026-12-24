@@ -164,43 +164,40 @@ dispara); ver `HISTORICO.md`, "A Roleta do Cassino".
 
 ---
 
-## 0e. Evento de Natal — falta ver no jogo, o patch, e o destino da moeda (2026-12-23)
+## 0e. Evento de Natal — falta o deploy do servidor e o destino da moeda (2026-12-23)
 
-Montado e carregado no servidor local sem erro no log; **não foi visto em
-jogo**. O que foi feito está no `HISTORICO.md`, "Evento de Natal".
+O que foi feito está no `HISTORICO.md`, "Evento de Natal". O dono mandou
+subir para produção no mesmo dia, sem passar pelo teste em DEV.
 
-**1. Ver no jogo (DEV), nesta ordem:**
+**O cliente já foi: patch 0037 publicado em 2026-12-23** (itemInfo.lua com a
+Moeda de Natal e o `prontera.rsw` com a árvore). Quem abrir o `Jogar.exe` já
+vê a árvore no lugar da fonte.
 
-- **a neve** em qualquer mapa — Prontera, um campo, uma caverna;
+**1. Falta o deploy do servidor — sai do Mac** (a chave do Windows não é
+root, `ARMADILHAS-INFRA.md`). O commit está no `origin/main`: é
+`ferramentas/implanta.sh` normal. Leva o Papai Noel, a neve, os Poring Noel,
+os dois `db/guerra/` e o enxerto no `db/mob_item_ratio.yml`. Nada de `src/`,
+então não há o que recompilar; o `implanta.sh` reinicia os quatro do mesmo
+jeito, e isso derruba quem estiver jogando — escolher a hora. Até o deploy,
+quem tem o patch vê a árvore e não acha Papai Noel nem Poring Noel; nada
+quebra.
+
+**2. Conferir em produção, depois do deploy:**
+
+- **a neve** em qualquer mapa;
 - **o Poring Noel** num campo (ex.: `prt_fild08`): o nome tem de sair
   "Poring Noel", e não "Santa Poring" — se sair em inglês, o `--ja--` não
   achou o `JapaneseName` do `db/guerra/mob_db_guerra.yml`;
 - **o drop:** só Meia Furada, perto de 1 em cada 5. Se cair bala, bolo ou o
   Gorro de Natal, o `db/guerra/mob_item_ratio.yml` não foi lido — conferir o
-  `- Path:` no rodapé de `db/mob_item_ratio.yml`. **Testar numa conta que
-  NÃO seja GM de grupo 99+ não importa aqui** (drop não é trava de item), mas
-  `@autoloot` ajuda;
+  `- Path:` no rodapé de `db/mob_item_ratio.yml`;
 - **o Papai Noel** em `prontera 155,182`: as duas trocas (todas / quantas) e
-  a moeda chegando **com nome** — o cliente de DEV já tem a entrada;
-- **a árvore** no lugar da fonte. É a peça mais arriscada: foi copiada de
-  Lutie pelo `planta_adereco.py` e conferida só offline (contagem de objetos,
-  quadtree). Olhar se ela assenta no chão (a base afunda 1,9 de propósito,
-  como em Lutie), se os 12 brilhos ficam em volta dela e se não sobrou jato
-  d'água da fonte. **Desfazer é apagar `cliente\data\prontera.rsw`.**
-
-**2. O patch.** Depois do ok em jogo, e não antes (`RECEITAS.md` §11). O
-ensaio já deu o número 0037 com os dois arquivos:
-
-```
-python ferramentas/monta_patch.py --nome "Evento de Natal" \
-    --nota "Arvore de Natal na praca de Prontera" --nota "Moeda de Natal" \
-    SystemEN/LuaFiles514/itemInfo.lua data/prontera.rsw
-```
-
-e o `publica_patch.sh`. Mais o **deploy** do servidor (do Mac): NPC, os dois
-`db/guerra/` e o enxerto no `db/mob_item_ratio.yml` — `@reloadmobdb` +
-`@reloadscript` em produção bastam, sem reiniciar. **Sem o patch a moeda
-chega SEM NOME** para quem joga (CLAUDE.md §4.18).
+  a moeda chegando **com nome**;
+- **a árvore**, que foi conferida só offline: se assenta no chão (a base
+  afunda 1,9 de propósito, como em Lutie), se os 12 brilhos ficam em volta e
+  se não sobrou jato d'água. Se estiver feia, o conserto é patch novo — com o
+  `planta_adereco.py` corrigido, ou `--apagar data/prontera.rsw` para voltar
+  a fonte.
 
 **3. Onde a Moeda de Natal é gasta — decisão do dono.** Hoje o Papai Noel a
 entrega e nada a aceita. O caminho natural é uma loja de troca (`barter`, não
